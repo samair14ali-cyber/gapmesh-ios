@@ -19,10 +19,6 @@ jobs:
           sudo xcode-select -s /Applications/Xcode.app
           xcodebuild -version
 
-      - name: List schemes (verify actual names)
-        run: |
-          xcodebuild -list -project GapMesh.xcodeproj
-
       - name: Resolve Swift Package Dependencies
         run: |
           xcodebuild -resolvePackageDependencies \
@@ -41,7 +37,17 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            SWIFT_VERSION=5 \
+            SWIFT_STRICT_CONCURRENCY=minimal \
+            SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY=NO \
             build 2>&1 | tee build.log
+
+      - name: Extract errors (for analysis)
+        if: always()
+        run: |
+          echo "=== ERRORS ==="
+          grep -E "error:" build.log | head -50 || echo "No errors found"
+          echo "=== END ==="
 
       - name: Upload build log
         if: always()
