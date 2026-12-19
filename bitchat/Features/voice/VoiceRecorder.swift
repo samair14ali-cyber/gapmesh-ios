@@ -79,7 +79,7 @@ final class VoiceRecorder: NSObject, AVAudioRecorderDelegate {
             try session.setCategory(
                 .playAndRecord,
                 mode: .default,
-                options: [.defaultToSpeaker, .allowBluetoothA2DP, .allowBluetoothHFP]
+                options: [.defaultToSpeaker, .allowBluetoothA2DP, .allowBluetooth]
             )
             #endif
             try session.setActive(true, options: .notifyOthersOnDeactivation)
