@@ -19,20 +19,25 @@ jobs:
           sudo xcode-select -s /Applications/Xcode.app
           xcodebuild -version
 
-      - name: List schemes (for debugging)
+      - name: List schemes (verify actual names)
         run: |
           xcodebuild -list -project GapMesh.xcodeproj
+
+      - name: Resolve Swift Package Dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project GapMesh.xcodeproj \
+            -scheme "GapMash (iOS)"
 
       - name: Build for device (unsigned)
         run: |
           set -o pipefail
           xcodebuild \
             -project GapMesh.xcodeproj \
-            -target gap_iOS \
-            -sdk iphoneos \
+            -scheme "GapMash (iOS)" \
             -configuration Debug \
-            -arch arm64 \
-            ONLY_ACTIVE_ARCH=NO \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
