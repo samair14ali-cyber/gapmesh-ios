@@ -27,14 +27,14 @@ jobs:
         run: |
           xcodebuild \
             -project GapMesh.xcodeproj \
-            -scheme "Gap Mesh" \
+            -scheme "Gap Mesh (iOS)" \
             -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee build.log
+            set -o pipefail; build 2>&1 | tee build.log
 
       - name: Upload build log
         if: always()
