@@ -29,9 +29,11 @@ jobs:
           xcodebuild \
             -project GapMesh.xcodeproj \
             -target gap_iOS \
-            -sdk iphonesimulator \
+            -sdk iphoneos \
             
             -configuration Debug \
+      -arch arm64 \
+      ONLY_ACTIVE_ARCH=NO \\
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
