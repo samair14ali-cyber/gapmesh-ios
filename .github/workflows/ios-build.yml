@@ -23,17 +23,16 @@ jobs:
         run: |
           xcodebuild -list -project GapMesh.xcodeproj
 
-      - name: Build for simulator (unsigned)
+      - name: Build for device (unsigned)
         run: |
           set -o pipefail
           xcodebuild \
             -project GapMesh.xcodeproj \
             -target gap_iOS \
             -sdk iphoneos \
-            
             -configuration Debug \
-      -arch arm64 \
-      ONLY_ACTIVE_ARCH=NO \\
+            -arch arm64 \
+            ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
