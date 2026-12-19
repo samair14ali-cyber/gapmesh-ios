@@ -1,0 +1,744 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "share.fallback.shared_link_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "رابط مشترك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "geteilter link"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "shared Link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "enlace compartido"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لینک به اشتراک گذاشته شده"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "lien partagé"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "קישור משותף"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "tautan dibagikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "link condiviso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "共有リンク"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "공유된 링크"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "साझा गरिएको लिङ्क"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "link compartilhado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "поделился ссылкой"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "paylaşılan bağlantı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "спільне посилання"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "comment" : "Fallback title when saving a shared link",
+            "state" : "translated",
+            "value" : "分享的链接"
+          }
+        }
+      }
+    },
+    "share.status.failed_to_encode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "تعذر ترميز الرابط"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "link konnte nicht codiert werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "failed to encode link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "no se pudo codificar el enlace"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمزگذاری لینک ناموفق بود"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "échec de l'encodage du lien"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "לא ניתן לקודד את הקישור"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "gagal mengodekan tautan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "impossibile codificare il link"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "リンクのエンコードに失敗しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "링크를 인코딩하는 데 실패했습니다"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "लिङ्क सङ्केत गर्न सकेन"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "falha ao codificar link"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "не удалось закодировать ссылку"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "bağlantı kodlanamadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "не вдалося закодувати посилання"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share payload cannot be encoded",
+            "state" : "translated",
+            "value" : "无法编码链接"
+          }
+        }
+      }
+    },
+    "share.status.no_shareable_content" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "لا محتوى قابلاً للمشاركة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "kein teilbarer inhalt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "no shareable content"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "sin contenido que se pueda compartir"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محتوای قابل اشتراک‌گذاری وجود ندارد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "aucun contenu partageable"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "אין תוכן שניתן לשתף"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "tidak ada konten yang bisa dibagikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "nessun contenuto condivisibile"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "共有可能なコンテンツがありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "공유할 수 있는 내용이 없습니다"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "बाँड्न मिल्ने सामग्री छैन"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "nenhum conteúdo compartilhável"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "нет подходящего контента"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "paylaşılabilir içerik yok"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "нема відповідного контенту"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "comment" : "Shown when provided content cannot be shared",
+            "state" : "translated",
+            "value" : "没有可分享的素材"
+          }
+        }
+      }
+    },
+    "share.status.nothing_to_share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "لا شيء لمشاركته"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "nichts zum teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "nothing to share"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "nada que compartir"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "چیزی برای اشتراک‌گذاری نیست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "rien à partager"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "אין מה לשתף"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "tidak ada yang bisa dibagikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "niente da condividere"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "共有できるものがありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "공유할 내용이 없습니다"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "बाँड्ने केही छैन"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "nada para compartilhar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "нечем поделиться"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "paylaşılacak bir şey yok"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "нема чим ділитися"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "comment" : "Shown when the share extension receives no content",
+            "state" : "translated",
+            "value" : "没有可分享的内容"
+          }
+        }
+      }
+    },
+    "share.status.shared_link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ تم إرسال الرابط إلى Gap Mesh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ link zu Gap Mesh geteilt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "translated",
+            "value" : "✓ shared link to Gap Mesh"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ enlace compartido con Gap Mesh Mesh"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "✓ لینک به Gap Mesh ارسال شد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ lien partagé vers Gap Mesh Mesh"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ הקישור נשלח אל Gap Mesh Mesh"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ tautan dikirim ke Gap Mesh Mesh"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ link inviato a Gap Mesh Mesh"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ Gapにリンクを共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ Gap Mesh Mesh으로 링크를 공유했습니다"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ Gap Mesh मा लिङ्क पठाइयो"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ link enviado para Gap Mesh Mesh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ ссылка отправлена в Gap Mesh Mesh"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ Gap'e bağlantı paylaşıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ посилання надіслано в Gap Mesh Mesh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing a link",
+            "state" : "needs_review",
+            "value" : "✓ 已将链接分享至 Gap Mesh Mesh"
+          }
+        }
+      }
+    },
+    "share.status.shared_text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ تم إرسال النص إلى Gap Mesh"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ text zu Gap Mesh geteilt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "translated",
+            "value" : "✓ shared text to Gap Mesh"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ texto compartido con Gap Mesh Mesh"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "✓ متن به Gap Mesh ارسال شد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ texte partagé vers Gap Mesh Mesh"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ הטקסט נשלח אל Gap Mesh Mesh"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ teks dikirim ke Gap Mesh Mesh"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ testo inviato a Gap Mesh Mesh"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ Gapにテキストを共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ Gap Mesh Mesh으로 텍스트를 공유했습니다"
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ Gap Mesh मा पाठ पठाइयो"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ texto enviado para Gap Mesh Mesh"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ текст отправлен в Gap Mesh Mesh"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ Gap'e metin paylaşıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ текст надіслано в Gap Mesh Mesh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "comment" : "Confirmation after successfully sharing text",
+            "state" : "needs_review",
+            "value" : "✓ 已将文本分享至 Gap Mesh Mesh"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,31 @@
+﻿
+> bitchat\Services\BLE\BLEService.swift:1152:                // SECURITY PATCH C2: reject unknown TTL=0
+  bitchat\Services\BLE\BLEService.swift:1153:                let _ttl0Candidates = 
+identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+  bitchat\Services\BLE\BLEService.swift:1154:                if _ttl0Candidates.isEmpty {
+  bitchat\Services\BLE\BLEService.swift:1155:                    SecureLogger.warning("TTL=0 from unknown peer 
+rejected", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1156:                    return
+> bitchat\Services\BLE\BLEService.swift:1162:            // SECURITY PATCH C2-bypass: reject unknown TTL=0
+  bitchat\Services\BLE\BLEService.swift:1163:            let _c2bCandidates = 
+identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+  bitchat\Services\BLE\BLEService.swift:1164:            if _c2bCandidates.isEmpty {
+  bitchat\Services\BLE\BLEService.swift:1165:                SecureLogger.warning("TTL=0 from unknown peer rejected 
+(file transfer path)", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1166:                return
+> bitchat\Services\BLE\BLEService.swift:3736:            // SECURITY PATCH C3: Re-verify signature for known/verified 
+peers
+  bitchat\Services\BLE\BLEService.swift:3737:            guard let signingKey = info.signingPublicKey else {
+  bitchat\Services\BLE\BLEService.swift:3738:                SecureLogger.warning("No signing key for verified peer", 
+category: .security)
+  bitchat\Services\BLE\BLEService.swift:3739:                return
+  bitchat\Services\BLE\BLEService.swift:3740:            }
+> bitchat\Services\BLE\BLEService.swift:3789:                // SECURITY PATCH C2: reject unknown TTL=0
+  bitchat\Services\BLE\BLEService.swift:3790:                let _c2Candidates = 
+identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+  bitchat\Services\BLE\BLEService.swift:3791:                if _c2Candidates.isEmpty {
+  bitchat\Services\BLE\BLEService.swift:3792:                    SecureLogger.warning("TTL=0 from unknown peer 
+rejected", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3793:                    return
+
+

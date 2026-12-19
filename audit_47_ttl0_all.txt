@@ -1,0 +1,26 @@
+﻿
+  bitchat\Services\BLE\BLEService.swift:1150:            }
+> bitchat\Services\BLE\BLEService.swift:1151:            if !accepted && packet.ttl == 0 {
+  bitchat\Services\BLE\BLEService.swift:1152:                // SECURITY PATCH C2: reject unknown TTL=0
+  bitchat\Services\BLE\BLEService.swift:1153:                let _ttl0Candidates = 
+identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+  bitchat\Services\BLE\BLEService.swift:1154:                if _ttl0Candidates.isEmpty {
+  bitchat\Services\BLE\BLEService.swift:1155:                    SecureLogger.warning("TTL=0 from unknown peer 
+rejected", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1156:                    return
+  bitchat\Services\BLE\BLEService.swift:1157:                }
+  bitchat\Services\BLE\BLEService.swift:1158:                accepted = true
+  bitchat\Services\BLE\BLEService.swift:1159:                senderNickname = "anon" + String(peerID.id.prefix(4))
+  bitchat\Services\BLE\BLEService.swift:3781:            // peers we haven't verified yet.
+> bitchat\Services\BLE\BLEService.swift:3782:            if !accepted && packet.ttl == 0 {
+  bitchat\Services\BLE\BLEService.swift:3783:                accepted = true
+  bitchat\Services\BLE\BLEService.swift:3784:                senderNickname = "anon" + String(peerID.id.prefix(4))
+  bitchat\Services\BLE\BLEService.swift:3785:            }
+  bitchat\Services\BLE\BLEService.swift:3786:        }
+  bitchat\Services\BLE\BLEService.swift:3787:
+  bitchat\Services\BLE\BLEService.swift:3788:        // Track broadcast messages for sync (treat nil or 0xFF..0xFF as 
+broadcast)
+  bitchat\Services\BLE\BLEService.swift:3789:        let isBroadcastRecipient: Bool = {
+  bitchat\Services\BLE\BLEService.swift:3790:            guard let r = packet.recipientID else { return true }
+
+

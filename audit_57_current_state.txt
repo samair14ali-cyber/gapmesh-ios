@@ -1,0 +1,150 @@
+﻿        // Efficient deduplication
+        // Important: do not dedup fragment packets globally (each piece must pass)
+        // Special case: allow our own packets recovered via sync (TTL==0) to pass
+        // through even if we've marked them as seen at send time.
+        let allowSelfSyncReplay = (packet.ttl == 0) && (senderID == myPeerID)
+        if packet.type != MessageType.fragment.rawValue && !allowSelfSyncReplay && messageDeduplicator.contains(messageID) {
+            // Announce packets (type 1) are sent every 10 seconds for peer discovery
+            // It's normal to see these as duplicates - don't log them to reduce noise
+            if packet.type != MessageType.announce.rawValue {
+                SecureLogger.debug("⚠️ Duplicate packet ignored: \(messageID)", category: .session)
+            }
+            // In sparse graphs (<=2 neighbors), keep the pending relay to ensure bridging.
+            // In denser graphs, cancel the pending relay to reduce redundant floods.
+            let connectedCount = collectionsQueue.sync { peers.values.filter { if packet.type != MessageType.fragment.rawValue && !allowSelfSyncReplay && messageDeduplicator.contains(messageID) {
+            // Announce packets (type 1) are sent every 10 seconds for peer discovery
+            // It's normal to see these as duplicates - don't log them to reduce noise
+            if packet.type != MessageType.announce.rawValue {
+                SecureLogger.debug("ط£آ¢ط¹â€کط¢آ ط£آ¯ط¢آ¸ط¹ث† Duplicate packet ignored: \(messageID)", category: .session)
+            }
+            // In sparse graphs (<=2 neighbors), keep the pending relay to ensure bridging.
+            // In denser graphs, cancel the pending relay to reduce redundant floods.
+            let connectedCount = collectionsQueue.sync { peers.values.filter { $0.isConnected }.count }
+            if connectedCount > 2 {
+                collectionsQueue.async(flags: .barrier) { [weak self] in
+                    if let task = self?.scheduledRelays.removeValue(forKey: messageID) {
+                        task.cancel()
+                    }
+                }
+            }
+            return // Duplicate ignored
+        }
+        
+        // Update peer info without verbose logging - update the peer we received from, not the original sender
+        updatePeerLastSeen(peerID)
+
+        // Track recent traffic timestamps for adaptive behavior
+        collectionsQueue.async(flags: .barrier) { [weak self] in
+            guard let self = self else { return }
+            let now = Date()
+            self.recentPacketTimestamps.append(now)
+            // keep last N timestamps within window
+            let cutoff = now.addingTimeInterval(-TransportConfig.bleRecentPacketWindowSeconds)
+            if self.recentPacketTimestamps.count > TransportConfig.bleRecentPacketWindowMaxCount {
+                self.recentPacketTimestamps.removeFirst(self.recentPacketTimestamps.count - TransportConfig.bleRecentPacketWindowMaxCount)
+            }
+            self.recentPacketTimestamps.removeAll { $0 < cutoff }
+        }
+
+        
+        // Process by type
+        switch MessageType(rawValue: packet.type) {
+        case .announce:
+            handleAnnounce(packet, from: senderID)
+            
+        case .message:
+            handleMessage(packet, from: senderID)
+            
+        case .requestSync:
+            handleRequestSync(packet, from: senderID)
+            
+        case .noiseHandshake:
+            handleNoiseHandshake(packet, from: senderID)
+            
+        case .noiseEncrypted:
+            handleNoiseEncrypted(packet, from: senderID)
+            
+        case .fragment:
+            handleFragment(packet, from: senderID)
+            
+        case .fileTransfer:
+            handleFileTransfer(packet, from: senderID)
+            
+        case .leave:
+            handleLeave(packet, from: senderID)
+            
+        case .none:
+            SecureLogger.warning("ط£آ¢ط¹â€کط¢آ ط£آ¯ط¢آ¸ط¹ث† Unknown message type: \(packet.type)", category: .session)
+            break
+        }
+        
+        if forwardAlongRouteIfNeeded(packet) {
+            return
+        }.isConnected }.count }
+            if connectedCount > 2 {
+                collectionsQueue.async(flags: .barrier) { [weak self] in
+                    if let task = self?.scheduledRelays.removeValue(forKey: messageID) {
+                        task.cancel()
+                    }
+                }
+            }
+            return // Duplicate ignored
+        }
+        // H1 TEMPORARY FIX: mark as processed immediately after passing the duplicate check.
+        // NOTE: This restores the pre-H1 behavior (mark before verify). H1 is NOT fully fixed yet.
+        if packet.type != MessageType.fragment.rawValue && !allowSelfSyncReplay {
+            messageDeduplicator.markProcessed(messageID)
+        }
+        
+        // Relay if TTL > 1 and we're not the original sender
+        // Relay decision and scheduling (extracted via RelayController)
+        do {
+            let degree = collectionsQueue.sync { peers.values.filter { $0.isConnected }.count }
+            let decision = RelayController.decide(
+                ttl: packet.ttl,
+                senderIsSelf: senderID == myPeerID,
+                isEncrypted: packet.type == MessageType.noiseEncrypted.rawValue,
+                isDirectedEncrypted: (packet.type == MessageType.noiseEncrypted.rawValue) && (packet.recipientID != nil),
+                isFragment: packet.type == MessageType.fragment.rawValue,
+                isDirectedFragment: packet.type == MessageType.fragment.rawValue && packet.recipientID != nil,
+                isHandshake: packet.type == MessageType.noiseHandshake.rawValue,
+                isAnnounce: packet.type == MessageType.announce.rawValue,
+                degree: degree,
+                highDegreeThreshold: highDegreeThreshold
+            )
+            guard decision.shouldRelay else { return }
+            let work = DispatchWorkItem { [weak self] in
+                guard let self = self else { return }
+                // Remove scheduled task before executing
+                self.collectionsQueue.async(flags: .barrier) { [weak self] in
+                    _ = self?.scheduledRelays.removeValue(forKey: messageID)
+                }
+                var relayPacket = packet
+                relayPacket.ttl = decision.newTTL
+                self.broadcastPacket(relayPacket)
+            }
+            // Track the scheduled relay so duplicates can cancel it
+            collectionsQueue.async(flags: .barrier) { [weak self] in
+                self?.scheduledRelays[messageID] = work
+            }
+            messageQueue.asyncAfter(deadline: .now() + .milliseconds(decision.delayMs), execute: work)
+        }
+    }
+    
+    private func handleAnnounce(_ packet: BitchatPacket, from peerID: PeerID) {
+        guard let announcement = AnnouncementPacket.decode(from: packet.payload) else {
+            SecureLogger.error("ط£آ¢أ¢â‚¬إ’ط¥â€™ Failed to decode announce packet from \(peerID)", category: .session)
+            return
+        }
+        
+        // Verify that the sender's derived ID from the announced noise public key matches the packet senderID
+        // This helps detect relayed or spoofed announces. Only warn in release; assert in debug.
+        let derivedFromKey = PeerID(publicKey: announcement.noisePublicKey)
+        if derivedFromKey != peerID {
+            SecureLogger.warning("ط£آ¢ط¹â€کط¢آ ط£آ¯ط¢آ¸ط¹ث† Announce sender mismatch: derived \(derivedFromKey.id.prefix(8))ط£آ¢أ¢â€ڑآ¬ط¢آ¦ vs packet \(peerID.id.prefix(8))ط£آ¢أ¢â€ڑآ¬ط¢آ¦", category: .security)
+            return
+
+        }
+        
+        // Don't add ourselves as a peer
+        if peerID == myPeerID {

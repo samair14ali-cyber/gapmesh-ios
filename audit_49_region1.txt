@@ -1,0 +1,31 @@
+﻿                        }
+                        break
+                    }
+                }
+            }
+            if !accepted && packet.ttl == 0 {
+                // SECURITY PATCH C2: reject unknown TTL=0
+                let _ttl0Candidates = identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+                if _ttl0Candidates.isEmpty {
+                    SecureLogger.warning("TTL=0 from unknown peer rejected", category: .security)
+                    return
+                }
+                accepted = true
+                senderNickname = "anon" + String(peerID.id.prefix(4))
+            }
+        } else if packet.ttl == 0 {
+            // SECURITY PATCH C2-bypass: reject unknown TTL=0
+            let _c2bCandidates = identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+            if _c2bCandidates.isEmpty {
+                SecureLogger.warning("TTL=0 from unknown peer rejected (file transfer path)", category: .security)
+                return
+            }
+            accepted = true
+            senderNickname = "anon" + String(peerID.id.prefix(4))
+        }
+
+        guard accepted else {
+            SecureLogger.warning("?¸â?¹?¹???¹â???¢?« Dropping file transfer from unverified or unknown peer \(peerID.id.prefix(8))?£?¢?¢â???¬?¢?¦", category: .security)
+            return
+        }
+

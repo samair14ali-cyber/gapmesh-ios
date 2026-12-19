@@ -1,0 +1,37 @@
+﻿
+> bitchat\Services\BLE\BLEService.swift:59:    private struct PeerInfo {
+  bitchat\Services\BLE\BLEService.swift:60:        let peerID: PeerID
+  bitchat\Services\BLE\BLEService.swift:61:        var nickname: String
+  bitchat\Services\BLE\BLEService.swift:62:        var isConnected: Bool
+  bitchat\Services\BLE\BLEService.swift:63:        var noisePublicKey: Data?
+  bitchat\Services\BLE\BLEService.swift:64:        var signingPublicKey: Data?
+  bitchat\Services\BLE\BLEService.swift:65:        var isVerifiedNickname: Bool
+  bitchat\Services\BLE\BLEService.swift:66:        var lastSeen: Date
+  bitchat\Services\BLE\BLEService.swift:67:    }
+  bitchat\Services\BLE\BLEService.swift:68:    private var peers: [PeerID: PeerInfo] = [:]
+  bitchat\Services\BLE\BLEService.swift:69:    private var currentPeerIDs: [PeerID] {
+  bitchat\Services\BLE\BLEService.swift:70:        Array(peers.keys)
+  bitchat\Services\BLE\BLEService.swift:71:    }
+  bitchat\Services\BLE\BLEService.swift:72:    
+  bitchat\Services\BLE\BLEService.swift:73:    // 4. Efficient Message Deduplication
+  bitchat\Services\BLE\BLEService.swift:74:    private let messageDeduplicator = MessageDeduplicator()
+  bitchat\Services\BLE\BLEService.swift:75:    private var selfBroadcastMessageIDs: [String: (id: String, timestamp: 
+Date)] = [:]
+  bitchat\Services\BLE\BLEService.swift:76:    private lazy var mediaDateFormatter: DateFormatter = {
+  bitchat\Services\BLE\BLEService.swift:77:        let formatter = DateFormatter()
+  bitchat\Services\BLE\BLEService.swift:78:        formatter.dateFormat = "yyyyMMdd_HHmmss"
+  bitchat\Services\BLE\BLEService.swift:79:        return formatter
+  bitchat\Services\BLE\BLEService.swift:80:    }()
+  bitchat\Services\BLE\BLEService.swift:81:    private let meshTopology = MeshTopologyTracker()
+  bitchat\Services\BLE\BLEService.swift:82:    
+  bitchat\Services\BLE\BLEService.swift:83:    // 5. Fragment Reassembly (necessary for messages > MTU)
+  bitchat\Services\BLE\BLEService.swift:84:    private struct FragmentKey: Hashable { let sender: UInt64; let id: 
+UInt64 }
+  bitchat\Services\BLE\BLEService.swift:85:    private var incomingFragments: [FragmentKey: [Int: Data]] = [:]
+  bitchat\Services\BLE\BLEService.swift:86:    private var fragmentMetadata: [FragmentKey: (type: UInt8, total: Int, 
+timestamp: Date)] = [:]
+  bitchat\Services\BLE\BLEService.swift:87:    private struct ActiveTransferState {
+  bitchat\Services\BLE\BLEService.swift:88:        let totalFragments: Int
+  bitchat\Services\BLE\BLEService.swift:89:        var sentFragments: Int
+
+

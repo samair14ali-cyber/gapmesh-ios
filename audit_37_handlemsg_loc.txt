@@ -1,0 +1,10 @@
+﻿
+> bitchat\Services\BLE\BLEService.swift:3686:    private func handleMessage(_ packet: BitchatPacket, from peerID: 
+PeerID) {
+  bitchat\Services\BLE\BLEService.swift:3687:        // Ignore self-origin public messages except when returned via 
+sync (TTL==0).
+  bitchat\Services\BLE\BLEService.swift:3688:        // This allows our own messages to be surfaced when they come 
+back via
+  bitchat\Services\BLE\BLEService.swift:3689:        // the sync path without re-processing regular relayed copies.
+
+

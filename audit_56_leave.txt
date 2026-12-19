@@ -1,0 +1,40 @@
+﻿
+> bitchat\Services\BLE\BLEService.swift:1356:    private func handleLeave(_ packet: BitchatPacket, from peerID: 
+PeerID) {
+  bitchat\Services\BLE\BLEService.swift:1357:        _ = collectionsQueue.sync(flags: .barrier) {
+  bitchat\Services\BLE\BLEService.swift:1358:            // Remove the peer when they leave
+  bitchat\Services\BLE\BLEService.swift:1359:            peers.removeValue(forKey: peerID)
+  bitchat\Services\BLE\BLEService.swift:1360:        }
+  bitchat\Services\BLE\BLEService.swift:1361:        // Remove any stored announcement for sync purposes
+  bitchat\Services\BLE\BLEService.swift:1362:        gossipSyncManager?.removeAnnouncementForPeer(peerID)
+  bitchat\Services\BLE\BLEService.swift:1363:        // Send on main thread
+  bitchat\Services\BLE\BLEService.swift:1364:        notifyUI { [weak self] in
+  bitchat\Services\BLE\BLEService.swift:1365:            guard let self = self else { return }
+  bitchat\Services\BLE\BLEService.swift:1366:            
+  bitchat\Services\BLE\BLEService.swift:1367:            // Get current peer list (after removal)
+  bitchat\Services\BLE\BLEService.swift:1368:            let currentPeerIDs = self.collectionsQueue.sync { 
+Array(self.peers.keys) }
+  bitchat\Services\BLE\BLEService.swift:1369:            
+  bitchat\Services\BLE\BLEService.swift:1370:            self.delegate?.didDisconnectFromPeer(peerID)
+  bitchat\Services\BLE\BLEService.swift:1371:            self.delegate?.didUpdatePeerList(currentPeerIDs)
+  bitchat\Services\BLE\BLEService.swift:1372:        }
+  bitchat\Services\BLE\BLEService.swift:1373:    }
+  bitchat\Services\BLE\BLEService.swift:1374:    
+  bitchat\Services\BLE\BLEService.swift:1375:    // MARK: - Helper Functions
+  bitchat\Services\BLE\BLEService.swift:1376:
+  bitchat\Services\BLE\BLEService.swift:1377:    private func applicationFilesDirectory() throws -> URL {
+  bitchat\Services\BLE\BLEService.swift:1378:        let base = try FileManager.default.url(for: 
+.applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+  bitchat\Services\BLE\BLEService.swift:1379:        let filesDir = base.appendingPathComponent("files", isDirectory: 
+true)
+  bitchat\Services\BLE\BLEService.swift:1380:        try FileManager.default.createDirectory(at: filesDir, 
+withIntermediateDirectories: true, attributes: nil)
+  bitchat\Services\BLE\BLEService.swift:1381:        return filesDir
+  bitchat\Services\BLE\BLEService.swift:1382:    }
+  bitchat\Services\BLE\BLEService.swift:1383:
+  bitchat\Services\BLE\BLEService.swift:1384:    private func sanitizeFileName(_ name: String?, defaultName: String, 
+fallbackExtension: String?) -> String {
+  bitchat\Services\BLE\BLEService.swift:1385:        var candidate = name ?? ""
+  bitchat\Services\BLE\BLEService.swift:1386:
+
+

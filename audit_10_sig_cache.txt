@@ -1,0 +1,164 @@
+﻿
+  bitchat\Services\BLE\BLEService.swift:9:
+  bitchat\Services\BLE\BLEService.swift:10:
+  bitchat\Services\BLE\BLEService.swift:11:/// BLEService — Bluetooth Mesh Transport
+  bitchat\Services\BLE\BLEService.swift:12:/// - Emits events exclusively via `BitchatDelegate` for UI.
+> bitchat\Services\BLE\BLEService.swift:13:/// - ChatViewModel must consume delegate callbacks 
+(`didReceivePublicMessage`, `didReceiveNoisePayload`).
+  bitchat\Services\BLE\BLEService.swift:14:/// - A lightweight `peerSnapshotPublisher` is provided for non-UI services.
+  bitchat\Services\BLE\BLEService.swift:15:final class BLEService: NSObject {
+  bitchat\Services\BLE\BLEService.swift:16:    
+  bitchat\Services\BLE\BLEService.swift:17:    // MARK: - Constants
+  bitchat\Services\BLE\BLEService.swift:1128:            let hasCollision = peersSnapshot.values.contains { 
+$0.isConnected && $0.nickname == info.nickname && $0.peerID != peerID } || (myNickname == info.nickname)
+  bitchat\Services\BLE\BLEService.swift:1129:            if hasCollision {
+  bitchat\Services\BLE\BLEService.swift:1130:                senderNickname += "#" + String(peerID.id.prefix(4))
+  bitchat\Services\BLE\BLEService.swift:1131:            }
+> bitchat\Services\BLE\BLEService.swift:1132:        } else if let signature = packet.signature, let packetData = 
+packet.toBinaryDataForSigning() {
+  bitchat\Services\BLE\BLEService.swift:1133:            let candidates = 
+identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+  bitchat\Services\BLE\BLEService.swift:1134:            for candidate in candidates {
+  bitchat\Services\BLE\BLEService.swift:1135:                if let signingKey = candidate.signingPublicKey {
+> bitchat\Services\BLE\BLEService.swift:1136:                    var verified = 
+noiseService.verifySignature(signature, for: packetData, publicKey: signingKey)
+  bitchat\Services\BLE\BLEService.swift:1137:                    if !verified, let legacyData = 
+packet.toBinaryDataForSigning(legacyFormat: true) {
+> bitchat\Services\BLE\BLEService.swift:1138:                        verified = 
+noiseService.verifySignature(signature, for: legacyData, publicKey: signingKey)
+  bitchat\Services\BLE\BLEService.swift:1139:                    }
+  bitchat\Services\BLE\BLEService.swift:1140:                    if verified {
+  bitchat\Services\BLE\BLEService.swift:1141:                        accepted = true
+  bitchat\Services\BLE\BLEService.swift:1142:                        if let social = 
+identityManager.getSocialIdentity(for: candidate.fingerprint) {
+  bitchat\Services\BLE\BLEService.swift:1255:
+  bitchat\Services\BLE\BLEService.swift:1256:        SecureLogger.debug("📁 Stored incoming media from 
+\(peerID.id.prefix(8))… -> \(destination.lastPathComponent)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1257:
+  bitchat\Services\BLE\BLEService.swift:1258:        notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:1259:            self?.delegate?.didReceiveMessage(message)
+  bitchat\Services\BLE\BLEService.swift:1260:        }
+  bitchat\Services\BLE\BLEService.swift:1261:    }
+  bitchat\Services\BLE\BLEService.swift:1262:    
+  bitchat\Services\BLE\BLEService.swift:1263:    func sendFavoriteNotification(to peerID: PeerID, isFavorite: Bool) {
+  bitchat\Services\BLE\BLEService.swift:1954:
+  bitchat\Services\BLE\BLEService.swift:1955:#if DEBUG
+  bitchat\Services\BLE\BLEService.swift:1956:// Test-only helper to inject packets into the receive pipeline
+  bitchat\Services\BLE\BLEService.swift:1957:extension BLEService {
+> bitchat\Services\BLE\BLEService.swift:1958:    func _test_handlePacket(_ packet: BitchatPacket, fromPeerID: PeerID) {
+  bitchat\Services\BLE\BLEService.swift:1959:        // Ensure the synthetic peer is known and marked verified for 
+public-message tests
+  bitchat\Services\BLE\BLEService.swift:1960:        let normalizedID = PeerID(hexData: packet.senderID)
+  bitchat\Services\BLE\BLEService.swift:1961:        collectionsQueue.sync(flags: .barrier) {
+  bitchat\Services\BLE\BLEService.swift:1962:            if peers[normalizedID] == nil {
+  bitchat\Services\BLE\BLEService.swift:2349:            }
+  bitchat\Services\BLE\BLEService.swift:2350:        }
+  bitchat\Services\BLE\BLEService.swift:2351:    }
+  bitchat\Services\BLE\BLEService.swift:2352:    
+> bitchat\Services\BLE\BLEService.swift:2353:    func peripheralManager(_ peripheral: CBPeripheralManager, 
+didReceiveWrite requests: [CBATTRequest]) {
+  bitchat\Services\BLE\BLEService.swift:2354:        // Suppress logs for single write requests to reduce noise
+  bitchat\Services\BLE\BLEService.swift:2355:        if requests.count > 1 {
+  bitchat\Services\BLE\BLEService.swift:2356:            SecureLogger.debug("📥 Received \(requests.count) write 
+requests from central", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2357:        }
+  bitchat\Services\BLE\BLEService.swift:3523:
+  bitchat\Services\BLE\BLEService.swift:3524:        // Precompute signature verification outside barrier to reduce 
+contention
+  bitchat\Services\BLE\BLEService.swift:3525:        let existingPeerForVerify = collectionsQueue.sync { peers[peerID] 
+}
+  bitchat\Services\BLE\BLEService.swift:3526:        var verifiedAnnounce = false
+> bitchat\Services\BLE\BLEService.swift:3527:        if packet.signature != nil {
+  bitchat\Services\BLE\BLEService.swift:3528:            verifiedAnnounce = noiseService.verifyPacketSignature(packet, 
+publicKey: announcement.signingPublicKey)
+  bitchat\Services\BLE\BLEService.swift:3529:            if !verifiedAnnounce {
+  bitchat\Services\BLE\BLEService.swift:3530:                SecureLogger.warning("⚠️ Signature verification for 
+announce failed \(peerID.id.prefix(8))", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3531:            }
+  bitchat\Services\BLE\BLEService.swift:3729:                senderNickname += "#" + String(peerID.id.prefix(4))
+  bitchat\Services\BLE\BLEService.swift:3730:            }
+  bitchat\Services\BLE\BLEService.swift:3731:        } else {
+  bitchat\Services\BLE\BLEService.swift:3732:            // Fallback: verify signature using persisted signing key for 
+this peerID's fingerprint prefix
+> bitchat\Services\BLE\BLEService.swift:3733:            if let signature = packet.signature, let packetData = 
+packet.toBinaryDataForSigning() {
+  bitchat\Services\BLE\BLEService.swift:3734:                // Find candidate identities by peerID prefix (16 hex)
+  bitchat\Services\BLE\BLEService.swift:3735:                let candidates = 
+identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+  bitchat\Services\BLE\BLEService.swift:3736:                for candidate in candidates {
+  bitchat\Services\BLE\BLEService.swift:3737:                    if let signingKey = candidate.signingPublicKey {
+> bitchat\Services\BLE\BLEService.swift:3738:                        var verified = 
+noiseService.verifySignature(signature, for: packetData, publicKey: signingKey)
+  bitchat\Services\BLE\BLEService.swift:3739:                        if !verified, let legacyData = 
+packet.toBinaryDataForSigning(legacyFormat: true) {
+> bitchat\Services\BLE\BLEService.swift:3740:                            verified = 
+noiseService.verifySignature(signature, for: legacyData, publicKey: signingKey)
+  bitchat\Services\BLE\BLEService.swift:3741:                        }
+  bitchat\Services\BLE\BLEService.swift:3742:                        if verified {
+  bitchat\Services\BLE\BLEService.swift:3743:                            accepted = true
+  bitchat\Services\BLE\BLEService.swift:3744:                            // Prefer persisted social petname or claimed 
+nickname
+  bitchat\Services\BLE\BLEService.swift:3793:            let dedupID = 
+"\(senderHex)-\(packet.timestamp)-\(packet.type)"
+  bitchat\Services\BLE\BLEService.swift:3794:            resolvedSelfMessageID = 
+selfBroadcastMessageIDs.removeValue(forKey: dedupID)?.id
+  bitchat\Services\BLE\BLEService.swift:3795:        }
+  bitchat\Services\BLE\BLEService.swift:3796:        notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:3797:            self?.delegate?.didReceivePublicMessage(from: peerID,
+  bitchat\Services\BLE\BLEService.swift:3798:                                                    nickname: 
+senderNickname,
+  bitchat\Services\BLE\BLEService.swift:3799:                                                    content: content,
+  bitchat\Services\BLE\BLEService.swift:3800:                                                    timestamp: ts,
+  bitchat\Services\BLE\BLEService.swift:3801:                                                    messageID: 
+resolvedSelfMessageID)
+  bitchat\Services\BLE\BLEService.swift:3862:            switch NoisePayloadType(rawValue: payloadType) {
+  bitchat\Services\BLE\BLEService.swift:3863:            case .privateMessage:
+  bitchat\Services\BLE\BLEService.swift:3864:                let ts = Date(timeIntervalSince1970: 
+Double(packet.timestamp) / 1000)
+  bitchat\Services\BLE\BLEService.swift:3865:                notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:3866:                    self?.delegate?.didReceiveNoisePayload(from: peerID, 
+type: .privateMessage, payload: Data(payloadData), timestamp: ts)
+  bitchat\Services\BLE\BLEService.swift:3867:                }
+  bitchat\Services\BLE\BLEService.swift:3868:            case .delivered:
+  bitchat\Services\BLE\BLEService.swift:3869:                let ts = Date(timeIntervalSince1970: 
+Double(packet.timestamp) / 1000)
+  bitchat\Services\BLE\BLEService.swift:3870:                notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:3871:                    self?.delegate?.didReceiveNoisePayload(from: peerID, 
+type: .delivered, payload: Data(payloadData), timestamp: ts)
+  bitchat\Services\BLE\BLEService.swift:3872:                }
+  bitchat\Services\BLE\BLEService.swift:3873:            case .readReceipt:
+  bitchat\Services\BLE\BLEService.swift:3874:                let ts = Date(timeIntervalSince1970: 
+Double(packet.timestamp) / 1000)
+  bitchat\Services\BLE\BLEService.swift:3875:                notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:3876:                    self?.delegate?.didReceiveNoisePayload(from: peerID, 
+type: .readReceipt, payload: Data(payloadData), timestamp: ts)
+  bitchat\Services\BLE\BLEService.swift:3877:                }
+  bitchat\Services\BLE\BLEService.swift:3878:            case .verifyChallenge:
+  bitchat\Services\BLE\BLEService.swift:3879:                let ts = Date(timeIntervalSince1970: 
+Double(packet.timestamp) / 1000)
+  bitchat\Services\BLE\BLEService.swift:3880:                notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:3881:                    self?.delegate?.didReceiveNoisePayload(from: peerID, 
+type: .verifyChallenge, payload: Data(payloadData), timestamp: ts)
+  bitchat\Services\BLE\BLEService.swift:3882:                }
+  bitchat\Services\BLE\BLEService.swift:3883:            case .verifyResponse:
+  bitchat\Services\BLE\BLEService.swift:3884:                let ts = Date(timeIntervalSince1970: 
+Double(packet.timestamp) / 1000)
+  bitchat\Services\BLE\BLEService.swift:3885:                notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:3886:                    self?.delegate?.didReceiveNoisePayload(from: peerID, 
+type: .verifyResponse, payload: Data(payloadData), timestamp: ts)
+  bitchat\Services\BLE\BLEService.swift:3887:                }
+  bitchat\Services\BLE\BLEService.swift:3888:            case .fileTransfer:
+  bitchat\Services\BLE\BLEService.swift:3889:                SecureLogger.debug("📁 Received encrypted file transfer 
+from \(peerID), payload size: \(payloadData.count) bytes")
+  bitchat\Services\BLE\BLEService.swift:3890:                let ts = Date(timeIntervalSince1970: 
+Double(packet.timestamp) / 1000)
+  bitchat\Services\BLE\BLEService.swift:3891:                notifyUI { [weak self] in
+> bitchat\Services\BLE\BLEService.swift:3892:                    self?.delegate?.didReceiveNoisePayload(from: peerID, 
+type: .fileTransfer, payload: Data(payloadData), timestamp: ts)
+  bitchat\Services\BLE\BLEService.swift:3893:                }
+  bitchat\Services\BLE\BLEService.swift:3894:            case .none:
+  bitchat\Services\BLE\BLEService.swift:3895:                SecureLogger.warning("⚠️ Unknown noise payload type: 
+\(payloadType)")
+  bitchat\Services\BLE\BLEService.swift:3896:            }
+
+

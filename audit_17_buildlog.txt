@@ -1,0 +1,387 @@
+﻿
+build_log.txt:26:        ➜ Explicit dependency on target 'gapShareExtension' in project 'GapMesh'
+build_log.txt:47:    Target 'gapShareExtension' in project 'GapMesh' (no dependencies)
+build_log.txt:53:ExecuteExternalTool 
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+build_log.txt:59:ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/ibtool --version 
+--output-format xml1
+build_log.txt:61:ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool 
+--print-asset-tag-combinations --output-format xml1 /Users/darabonakdar/gapmesh-ios/bitchat/Assets.xcassets
+build_log.txt:63:ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version 
+--output-format xml1
+build_log.txt:65:ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile 
+--dry-run --output-directory /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.bu
+ild/Debug-iphonesimulator/gap_iOS.build /Users/darabonakdar/gapmesh-ios/bitchat/Localizable.xcstrings
+build_log.txt:67:ExecuteExternalTool 
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+build_log.txt:75:ProcessProductPackaging 
+/Users/darabonakdar/gapmesh-ios/bitchatShareExtension/bitchatShareExtension.entitlements /Users/darabonakdar/gapmesh-io
+s/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareE
+xtension.appex.xcent (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:83:    builtin-productPackagingUtility 
+/Users/darabonakdar/gapmesh-ios/bitchatShareExtension/bitchatShareExtension.entitlements -entitlements -format xml -o /
+Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapS
+hareExtension.build/gapShareExtension.appex.xcent
+build_log.txt:85:ProcessProductPackaging 
+/Users/darabonakdar/gapmesh-ios/bitchatShareExtension/bitchatShareExtension.entitlements /Users/darabonakdar/gapmesh-io
+s/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareE
+xtension.appex-Simulated.xcent (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:91:    "application-identifier" = "KH9326B8TN.chat.gap.kevahazadi.ShareExtension";
+build_log.txt:97:    builtin-productPackagingUtility 
+/Users/darabonakdar/gapmesh-ios/bitchatShareExtension/bitchatShareExtension.entitlements -entitlements -format xml -o /
+Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapS
+hareExtension.build/gapShareExtension.appex-Simulated.xcent
+build_log.txt:99:ProcessProductPackagingDER /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noi
+ndex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.appex.xcent /Users/darabonakdar/gapm
+esh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gap
+ShareExtension.appex.xcent.der (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:101:    /usr/bin/derq query -f xml -i /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermedi
+ates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.appex.xcent -o /Users/darabo
+nakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtensio
+n.build/gapShareExtension.appex.xcent.der --raw
+build_log.txt:103:ProcessProductPackagingDER /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.no
+index/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.appex-Simulated.xcent /Users/darabo
+nakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtensio
+n.build/gapShareExtension.appex-Simulated.xcent.der (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:105:    /usr/bin/derq query -f xml -i /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermedi
+ates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.appex-Simulated.xcent -o /Us
+ers/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapSha
+reExtension.build/gapShareExtension.appex-Simulated.xcent.der --raw
+build_log.txt:107:ProcessInfoPlistFile /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphones
+imulator/gapShareExtension.appex/Info.plist /Users/darabonakdar/gapmesh-ios/bitchatShareExtension/Info.plist (in 
+target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:109:    builtin-infoPlistUtility /Users/darabonakdar/gapmesh-ios/bitchatShareExtension/Info.plist 
+-producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -o /Use
+rs/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareExtension.appex/Info.plist
+build_log.txt:111:Ld /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareE
+xtension.appex/gapShareExtension.debug.dylib normal (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:113:    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang 
+-Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot 
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk 
+-O0 -L/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimu
+lator -L/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator -F/Users/darabonakdar/
+gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator 
+-F/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator -filelist /Users/darabonakda
+r/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.bui
+ld/Objects-normal/arm64/gapShareExtension.LinkFileList -install_name @rpath/gapShareExtension.debug.dylib -Xlinker 
+-rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker 
+@executable_path/../../Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/darabonakdar/gapmesh-ios/Derive
+dData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/Objects-normal/ar
+m64/gapShareExtension_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker 
+-debug_variant -Xlinker -dependency_info -Xlinker /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediat
+es.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/Objects-normal/arm64/gapShareExtension_dependenc
+y_info.dat -fapplication-extension -fobjc-link-runtime -fprofile-instr-generate 
+-L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator 
+-L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediate
+s.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/Objects-normal/arm64/gapShareExtension.swiftmodul
+e @/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/
+gapShareExtension.build/Objects-normal/arm64/gapShareExtension-linker-args.resp -Xlinker -alias -Xlinker 
+_NSExtensionMain -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/darabonakdar
+/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareExtension.appex/gapShareExtension.debug.d
+ylib
+build_log.txt:115:ProcessProductPackaging /Users/darabonakdar/gapmesh-ios/bitchat/bitchat.entitlements /Users/darabonak
+dar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Gap\ 
+Mesh.app.xcent (in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:123:    builtin-productPackagingUtility /Users/darabonakdar/gapmesh-ios/bitchat/bitchat.entitlements 
+-entitlements -format xml -o /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.bu
+ild/Debug-iphonesimulator/gap_iOS.build/Gap\ Mesh.app.xcent
+build_log.txt:125:ProcessProductPackaging /Users/darabonakdar/gapmesh-ios/bitchat/bitchat.entitlements /Users/darabonak
+dar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Gap\ 
+Mesh.app-Simulated.xcent (in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:141:    builtin-productPackagingUtility /Users/darabonakdar/gapmesh-ios/bitchat/bitchat.entitlements 
+-entitlements -format xml -o /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.bu
+ild/Debug-iphonesimulator/gap_iOS.build/Gap\ Mesh.app-Simulated.xcent
+build_log.txt:153:    builtin-SwiftDriver -- 
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Gap_Mesh 
+-Onone -enforce-exclusivity\=checked @/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/G
+apMesh.build/Debug-iphonesimulator/gap_iOS.build/Objects-normal/arm64/Gap\ Mesh.SwiftFileList -DDEBUG -Xcc -fmodule-map
+-file\=/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimula
+tor/libsecp256k1.modulemap -Xcc -fmodule-map-file\=/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermedia
+tes.noindex/GeneratedModuleMaps-iphonesimulator/TorC.modulemap -enable-bare-slash-regex -enable-experimental-feature 
+DebugDescriptionMacro -sdk 
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk 
+-target arm64-apple-ios16.0-simulator -g -module-cache-path 
+/Users/darabonakdar/gapmesh-ios/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options 
+-profile-coverage-mapping -profile-generate -enable-testing -index-store-path 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Index.noindex/DataStore -Xcc 
+-D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator -F 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/PackageFrameworks -F 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/PackageFrameworks -F 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/PackageFrameworks -F 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/PackageFrameworks -F 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/PackageFrameworks -F 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator -c -j8 -enable-batch-mode 
+-incremental -Xcc -ivfsstatcache -Xcc /Users/darabonakdar/gapmesh-ios/DerivedData/SDKStatCaches.noindex/iphonesimulator
+26.2-23C57-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /Users/darabonakdar/gapmesh-ios/DerivedData/G
+apMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Objects-normal/arm64/gap_iOS-Outpu
+tFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build 
+-module-cache-path 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules 
+-clang-scanner-module-cache-path /Users/darabonakdar/gapmesh-ios/DerivedData/ModuleCache.noindex 
+-sdk-module-cache-path /Users/darabonakdar/gapmesh-ios/DerivedData/ModuleCache.noindex -serialize-diagnostics 
+-emit-dependencies -emit-module -emit-module-path /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediat
+es.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Objects-normal/arm64/Gap_Mesh.swiftmodule 
+-validate-clang-modules-once -clang-build-session-file 
+/Users/darabonakdar/gapmesh-ios/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/darabonakdar/gap
+mesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/swift-overri
+des.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/darabonakdar/gapmesh-ios/DerivedD
+ata/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Objects-normal/arm64/gap_iOS_
+const_extract_protocols.json -Xcc -iquote -Xcc /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.
+noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Gap\ Mesh-generated-files.hmap -Xcc -I/Users/darabonakdar/gap
+mesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Gap\ 
+Mesh-own-target-headers.hmap -Xcc -I/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/Gap
+Mesh.build/Debug-iphonesimulator/gap_iOS.build/Gap\ Mesh-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /
+Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/GapM
+esh-7ce14b01172d5c1f723e64a3e6300cc1-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/darabonakdar
+/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Gap\ 
+Mesh-project-headers.hmap -Xcc -I/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/SourcePackages/checkouts/swift-sec
+p256k1/Sources/libsecp256k1/include -Xcc -I/Users/darabonakdar/gapmesh-ios/localPackages/Tor/Sources/C/include -Xcc 
+-I/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/darabo
+nakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/De
+rivedSources-normal/arm64 -Xcc -I/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMes
+h.build/Debug-iphonesimulator/gap_iOS.build/DerivedSources/arm64 -Xcc -I/Users/darabonakdar/gapmesh-ios/DerivedData/Gap
+Mesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/DerivedSources -Xcc -DDEBUG\=1 
+-emit-objc-header -emit-objc-header-path /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noinde
+x/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/Objects-normal/arm64/Gap_Mesh-Swift.h -working-directory 
+/Users/darabonakdar/gapmesh-ios -experimental-emit-module-separately -disable-cmo
+build_log.txt:155:CompileAssetCatalogVariant thinned 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/Gap\ Mesh.app 
+/Users/darabonakdar/gapmesh-ios/bitchat/Assets.xcassets (in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:157:    /Applications/Xcode.app/Contents/Developer/usr/bin/actool 
+/Users/darabonakdar/gapmesh-ios/bitchat/Assets.xcassets --compile /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/B
+uild/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/assetcatalog_output/thinned 
+--output-format human-readable-text --notices --warnings --export-dependency-info /Users/darabonakdar/gapmesh-ios/Deriv
+edData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.build/assetcatalog_dependencies_
+thinned --output-partial-info-plist /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/Gap
+Mesh.build/Debug-iphonesimulator/gap_iOS.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon 
+--compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,4 
+--filter-for-device-os-version 26.2 --development-region fa --target-device iphone --target-device ipad 
+--minimum-deployment-target 16.0 --platform iphonesimulator
+build_log.txt:159:CompileXCStrings /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapM
+esh.build/Debug-iphonesimulator/gap_iOS.build/ /Users/darabonakdar/gapmesh-ios/bitchat/Localizable.xcstrings (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:161:    /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --output-directory /User
+s/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gap_iOS.
+build /Users/darabonakdar/gapmesh-ios/bitchat/Localizable.xcstrings
+build_log.txt:163:ConstructStubExecutorLinkFileList /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermedi
+ates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension-ExecutorLinkFileList-normal-
+arm64.txt (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:165:    construct-stub-executor-link-file-list /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/
+Products/Debug-iphonesimulator/gapShareExtension.appex/gapShareExtension.debug.dylib /Applications/Xcode.app/Contents/D
+eveloper/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applic
+ations/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a 
+--output /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimu
+lator/gapShareExtension.build/gapShareExtension-ExecutorLinkFileList-normal-arm64.txt
+build_log.txt:166:note: Using stub executor library without Swift entry point. (in target 'gapShareExtension' from 
+project 'GapMesh')
+build_log.txt:168:Ld /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareE
+xtension.appex/gapShareExtension normal (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:170:    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang 
+-Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot 
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk 
+-O0 -L/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator 
+-F/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker 
+@executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker 
+@executable_path/../../Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker 
+-debug_variant -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Us
+ers/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapSha
+reExtension.build/gapShareExtension-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker 
+__debug_entry -Xlinker /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/De
+bug-iphonesimulator/gapShareExtension.build/gapShareExtension-DebugEntryPoint-normal-arm64.txt -Xlinker -sectcreate 
+-Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediat
+es.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension-DebugDylibInstallName-normal-a
+rm64.txt -Xlinker -filelist -Xlinker /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/Ga
+pMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension-ExecutorLinkFileList-normal-arm64.txt 
+-Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/darabonakdar/gapmesh-ios/DerivedData/GapMe
+sh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.appex-Simu
+lated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/darabonakdar/gapmesh-ios/DerivedDa
+ta/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.ap
+pex-Simulated.xcent.der /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapSha
+reExtension.appex/gapShareExtension.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/darabonakdar/gapmesh-ios/DerivedD
+ata/GapMesh/Build/Products/Debug-iphonesimulator/gapShareExtension.appex/gapShareExtension
+build_log.txt:172:ExtractAppIntentsMetadata (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:174:    
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor 
+--toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name 
+gapShareExtension --sdk-root 
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk 
+--xcode-version 17C519 --platform-family iOS --deployment-target 16.0 --bundle-identifier 
+chat.gap.kevahazadi.ShareExtension --output 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareExtension.appex 
+--target-triple arm64-apple-ios16.0-simulator --binary-file /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/P
+roducts/Debug-iphonesimulator/gapShareExtension.appex/gapShareExtension --dependency-file /Users/darabonakdar/gapmesh-i
+os/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/Objects-
+normal/arm64/gapShareExtension_dependency_info.dat --stringsdata-file /Users/darabonakdar/gapmesh-ios/DerivedData/GapMe
+sh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/Objects-normal/arm64/Extract
+edAppShortcutsMetadata.stringsdata --source-file-list /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Interme
+diates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/Objects-normal/arm64/gapShareExtension.Swift
+FileList --metadata-file-list /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.b
+uild/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.DependencyMetadataFileList 
+--static-metadata-file-list /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.bui
+ld/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.DependencyStaticMetadataFileList 
+--swift-const-vals-list /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Intermediates.noindex/GapMesh.build/D
+ebug-iphonesimulator/gapShareExtension.build/Objects-normal/arm64/gapShareExtension.SwiftConstValuesFileList 
+--compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+build_log.txt:178:CodeSign /Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gap
+ShareExtension.appex/gapShareExtension.debug.dylib (in target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:183:    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/darabonakd
+ar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareExtension.appex/gapShareExtension.debug
+.dylib
+build_log.txt:410:CodeSign 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareExtension.appex (in 
+target 'gapShareExtension' from project 'GapMesh')
+build_log.txt:415:    /usr/bin/codesign --force --sign - --entitlements /Users/darabonakdar/gapmesh-ios/DerivedData/Gap
+Mesh/Build/Intermediates.noindex/GapMesh.build/Debug-iphonesimulator/gapShareExtension.build/gapShareExtension.appex.xc
+ent --timestamp\=none --generate-entitlement-der 
+/Users/darabonakdar/gapmesh-ios/DerivedData/GapMesh/Build/Products/Debug-iphonesimulator/gapShareExtension.appex
+build_log.txt:417:SwiftCompile normal arm64 Compiling\ WiFiAwareAvailability.swift,\ WiFiAwareTransport.swift,\ 
+AutocompleteService.swift,\ BlossomService.swift,\ CommandProcessor.swift,\ DecoyModeManager.swift,\ 
+EncryptionUtils.swift,\ FavoritesPersistenceService.swift,\ GeohashParticipantTracker.swift,\ 
+GeohashPresenceService.swift,\ KeychainManager.swift,\ LocationNotesManager.swift,\ LocationStateManager.swift,\ 
+MeshTopologyTracker.swift,\ MessageDeduplicationService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/WiFiAware/WiFiAwareAvailability.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/WiFiAware/WiFiAwareTransport.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/AutocompleteService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/BlossomService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/CommandProcessor.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/DecoyModeManager.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/EncryptionUtils.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/FavoritesPersistenceService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/GeohashParticipantTracker.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/GeohashPresenceService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/KeychainManager.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/LocationNotesManager.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/LocationStateManager.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/MeshTopologyTracker.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/MessageDeduplicationService.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:418:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/WiFiAware/WiFiAwareAvailability.swift (in target 'gap_iOS' from 
+project 'GapMesh')
+build_log.txt:422:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/WiFiAware/WiFiAwareTransport.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:426:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/AutocompleteService.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:430:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/BlossomService.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:434:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/CommandProcessor.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:438:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/DecoyModeManager.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:442:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/EncryptionUtils.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:446:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/FavoritesPersistenceService.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:450:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/GeohashParticipantTracker.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:454:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/GeohashPresenceService.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:458:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/KeychainManager.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:462:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/LocationNotesManager.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:466:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/LocationStateManager.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:470:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/MeshTopologyTracker.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:474:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/MessageDeduplicationService.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:483:SwiftCompile normal arm64 Compiling\ MessageFormattingEngine.swift,\ MessageRouter.swift,\ 
+NetworkActivationService.swift,\ NoiseEncryptionService.swift,\ NostrTransport.swift,\ NotificationService.swift,\ 
+NotificationStreamAssembler.swift,\ PanicWipeManager.swift,\ PrivateChatManager.swift,\ InputValidator.swift,\ 
+LanguageManager.swift,\ MessageDeduplicator.swift,\ PeerDisplayNameResolver.swift,\ String+DJB2.swift,\ 
+String+Nickname.swift /Users/darabonakdar/gapmesh-ios/bitchat/Services/MessageFormattingEngine.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/MessageRouter.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NetworkActivationService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NoiseEncryptionService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NostrTransport.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NotificationService.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NotificationStreamAssembler.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/PanicWipeManager.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/PrivateChatManager.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Utils/InputValidator.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Utils/LanguageManager.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Utils/MessageDeduplicator.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Utils/PeerDisplayNameResolver.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Utils/String+DJB2.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Utils/String+Nickname.swift (in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:484:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/MessageFormattingEngine.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:488:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/MessageRouter.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:492:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NetworkActivationService.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:496:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NoiseEncryptionService.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:500:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/NostrTransport.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:504:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/NotificationService.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:508:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Services/NotificationStreamAssembler.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:512:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/PanicWipeManager.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:516:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Services/PrivateChatManager.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:520:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Utils/InputValidator.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:524:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Utils/LanguageManager.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:528:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Utils/MessageDeduplicator.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:532:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Utils/PeerDisplayNameResolver.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:536:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Utils/String+DJB2.swift (in target 
+'gap_iOS' from project 'GapMesh')
+build_log.txt:540:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Utils/String+Nickname.swift (in 
+target 'gap_iOS' from project 'GapMesh')
+build_log.txt:544:SwiftCompile normal arm64 Compiling\ CalculatorButton.swift,\ CalculatorDecoyView.swift,\ 
+CalculatorEngine.swift,\ DecoyPINOnboardingView.swift,\ DecoyPINSetupView.swift,\ BlockRevealImageView.swift,\ 
+VoiceNoteView.swift,\ WaveformView.swift,\ ChatTabView.swift,\ LocationsTabView.swift,\ MainTabView.swift,\ 
+PeopleTabView.swift,\ SettingsTabView.swift,\ AppInfoView.swift,\ ContentView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/CalculatorButton.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/CalculatorDecoyView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/CalculatorEngine.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/DecoyPINOnboardingView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/DecoyPINSetupView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Media/BlockRevealImageView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Media/VoiceNoteView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Media/WaveformView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Tabs/ChatTabView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Tabs/LocationsTabView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Tabs/MainTabView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Tabs/PeopleTabView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Tabs/SettingsTabView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/AppInfoView.swift 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/ContentView.swift (in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:545:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/CalculatorButton.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:549:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/CalculatorDecoyView.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:553:SwiftCompile normal arm64 /Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/CalculatorEngine.swift 
+(in target 'gap_iOS' from project 'GapMesh')
+build_log.txt:557:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/DecoyPINOnboardingView.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:561:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Decoy/DecoyPINSetupView.swift (in target 'gap_iOS' from project 
+'GapMesh')
+build_log.txt:565:SwiftCompile normal arm64 
+/Users/darabonakdar/gapmesh-ios/bitchat/Views/Media/BlockRevealImageView.swift (in target 'gap_iOS' from project 
+'GapMesh')
+
+

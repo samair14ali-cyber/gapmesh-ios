@@ -1,0 +1,826 @@
+﻿
+  bitchat\Noise\NoiseProtocol.swift:287:        if currentNonce > Self.HIGH_NONCE_WARNING_THRESHOLD {
+> bitchat\Noise\NoiseProtocol.swift:288:            SecureLogger.warning("High nonce value detected: \(currentNonce) - 
+consider rekeying", category: .encryption)
+  bitchat\Noise\NoiseProtocol.swift:289:        }
+  bitchat\Noise\NoiseProtocol.swift:309:            guard let (extractedNonce, actualCiphertext) = try 
+extractNonceFromCiphertextPayload(ciphertext) else {
+> bitchat\Noise\NoiseProtocol.swift:310:                SecureLogger.debug("Decrypt failed: Could not extract nonce 
+from payload")
+  bitchat\Noise\NoiseProtocol.swift:311:                throw NoiseError.invalidCiphertext
+  bitchat\Noise\NoiseProtocol.swift:315:            guard isValidNonce(extractedNonce) else {
+> bitchat\Noise\NoiseProtocol.swift:316:                SecureLogger.debug("Replay attack detected: nonce 
+\(extractedNonce) rejected")
+  bitchat\Noise\NoiseProtocol.swift:317:                throw NoiseError.replayDetected
+  bitchat\Noise\NoiseProtocol.swift:344:        if decryptionNonce > Self.HIGH_NONCE_WARNING_THRESHOLD {
+> bitchat\Noise\NoiseProtocol.swift:345:            SecureLogger.warning("High nonce value detected: 
+\(decryptionNonce) - consider rekeying", category: .encryption)
+  bitchat\Noise\NoiseProtocol.swift:346:        }
+  bitchat\Noise\NoiseProtocol.swift:357:        } catch {
+> bitchat\Noise\NoiseProtocol.swift:358:            SecureLogger.debug("Decrypt failed: \(error) for nonce 
+\(decryptionNonce)")
+  bitchat\Noise\NoiseProtocol.swift:359:            // Log authentication failures with nonce info
+> bitchat\Noise\NoiseProtocol.swift:360:            SecureLogger.error("Decryption failed at nonce 
+\(decryptionNonce)", category: .encryption)
+  bitchat\Noise\NoiseProtocol.swift:361:            throw error
+  bitchat\Noise\NoiseProtocol.swift:696:                } catch {
+> bitchat\Noise\NoiseProtocol.swift:697:                    SecureLogger.warning("Invalid ephemeral public key 
+received", category: .security)
+  bitchat\Noise\NoiseProtocol.swift:698:                    throw NoiseError.invalidMessage
+  bitchat\Noise\NoiseProtocol.swift:713:                } catch {
+> bitchat\Noise\NoiseProtocol.swift:714:                    SecureLogger.error(.authenticationFailed(peerID: "Unknown 
+- handshake"))
+  bitchat\Noise\NoiseProtocol.swift:715:                    throw NoiseError.authenticationFailure
+  bitchat\Noise\NoiseProtocol.swift:918:        if lowOrderPoints.contains(keyData) {
+> bitchat\Noise\NoiseProtocol.swift:919:            SecureLogger.warning("Low-order point detected", category: 
+.security)
+  bitchat\Noise\NoiseProtocol.swift:920:            throw NoiseError.invalidPublicKey
+  bitchat\Noise\NoiseProtocol.swift:928:            // If CryptoKit rejects it, it's invalid
+> bitchat\Noise\NoiseProtocol.swift:929:            SecureLogger.warning("CryptoKit validation failed", category: 
+.security)
+  bitchat\Noise\NoiseProtocol.swift:930:            throw NoiseError.invalidPublicKey
+  bitchat\Noise\NoiseRateLimiter.swift:29:            if globalHandshakeTimestamps.count >= 
+NoiseSecurityConstants.maxGlobalHandshakesPerMinute {
+> bitchat\Noise\NoiseRateLimiter.swift:30:                SecureLogger.warning("Global handshake rate limit exceeded: 
+\(globalHandshakeTimestamps.count)/\(NoiseSecurityConstants.maxGlobalHandshakesPerMinute) per minute", category: 
+.security)
+  bitchat\Noise\NoiseRateLimiter.swift:31:                return false
+  bitchat\Noise\NoiseRateLimiter.swift:38:            if timestamps.count >= 
+NoiseSecurityConstants.maxHandshakesPerMinute {
+> bitchat\Noise\NoiseRateLimiter.swift:39:                SecureLogger.warning("Per-peer handshake rate limit exceeded 
+for \(peerID): \(timestamps.count)/\(NoiseSecurityConstants.maxHandshakesPerMinute) per minute", category: .security)
+  bitchat\Noise\NoiseRateLimiter.swift:40:                return false
+  bitchat\Noise\NoiseRateLimiter.swift:58:            if globalMessageTimestamps.count >= 
+NoiseSecurityConstants.maxGlobalMessagesPerSecond {
+> bitchat\Noise\NoiseRateLimiter.swift:59:                SecureLogger.warning("Global message rate limit exceeded: 
+\(globalMessageTimestamps.count)/\(NoiseSecurityConstants.maxGlobalMessagesPerSecond) per second", category: .security)
+  bitchat\Noise\NoiseRateLimiter.swift:60:                return false
+  bitchat\Noise\NoiseRateLimiter.swift:67:            if timestamps.count >= 
+NoiseSecurityConstants.maxMessagesPerSecond {
+> bitchat\Noise\NoiseRateLimiter.swift:68:                SecureLogger.warning("Per-peer message rate limit exceeded 
+for \(peerID): \(timestamps.count)/\(NoiseSecurityConstants.maxMessagesPerSecond) per second", category: .security)
+  bitchat\Noise\NoiseRateLimiter.swift:69:                return false
+  bitchat\Noise\NoiseSession.swift:79:        return try sessionQueue.sync(flags: .barrier) {
+> bitchat\Noise\NoiseSession.swift:80:            SecureLogger.debug("NoiseSession[\(peerID)]: Processing handshake 
+message, current state: \(state), role: \(role)")
+  bitchat\Noise\NoiseSession.swift:81:            
+  bitchat\Noise\NoiseSession.swift:91:                state = .handshaking
+> bitchat\Noise\NoiseSession.swift:92:                SecureLogger.debug("NoiseSession[\(peerID)]: Initialized 
+handshake state for responder")
+  bitchat\Noise\NoiseSession.swift:93:            }
+  bitchat\Noise\NoiseSession.swift:100:            _ = try handshake.readMessage(message)
+> bitchat\Noise\NoiseSession.swift:101:            SecureLogger.debug("NoiseSession[\(peerID)]: Read handshake 
+message, checking if complete")
+  bitchat\Noise\NoiseSession.swift:102:            
+  bitchat\Noise\NoiseSession.swift:118:                
+> bitchat\Noise\NoiseSession.swift:119:                SecureLogger.debug("NoiseSession[\(peerID)]: Handshake complete 
+(no response needed), transitioning to established")
+> bitchat\Noise\NoiseSession.swift:120:                SecureLogger.info(.handshakeCompleted(peerID: peerID.id))
+  bitchat\Noise\NoiseSession.swift:121:                
+  bitchat\Noise\NoiseSession.swift:126:                sentHandshakeMessages.append(response)
+> bitchat\Noise\NoiseSession.swift:127:                SecureLogger.debug("NoiseSession[\(peerID)]: Generated 
+handshake response of size \(response.count)")
+  bitchat\Noise\NoiseSession.swift:128:                
+  bitchat\Noise\NoiseSession.swift:144:                    
+> bitchat\Noise\NoiseSession.swift:145:                    SecureLogger.debug("NoiseSession[\(peerID)]: Handshake 
+complete after writing response, transitioning to established")
+> bitchat\Noise\NoiseSession.swift:146:                    SecureLogger.info(.handshakeCompleted(peerID: peerID.id))
+  bitchat\Noise\NoiseSession.swift:147:                }
+  bitchat\Noise\NoiseSession.swift:224:            if wasEstablished {
+> bitchat\Noise\NoiseSession.swift:225:                SecureLogger.info(.sessionExpired(peerID: peerID.id))
+  bitchat\Noise\NoiseSession.swift:226:            }
+  bitchat\Noise\NoiseSessionManager.swift:82:                _ = sessions.removeValue(forKey: peerID)
+> bitchat\Noise\NoiseSessionManager.swift:83:                SecureLogger.error(.handshakeFailed(peerID: peerID.id, 
+error: error.localizedDescription))
+  bitchat\Noise\NoiseSessionManager.swift:84:                throw error
+  bitchat\Noise\NoiseSessionManager.swift:99:                if existing.isEstablished() {
+> bitchat\Noise\NoiseSessionManager.swift:100:                    SecureLogger.info("Accepting handshake from 
+\(peerID) despite existing session - peer likely cleared their session", category: .session)
+  bitchat\Noise\NoiseSessionManager.swift:101:                    _ = sessions.removeValue(forKey: peerID)
+  bitchat\Noise\NoiseSessionManager.swift:155:                
+> bitchat\Noise\NoiseSessionManager.swift:156:                SecureLogger.error(.handshakeFailed(peerID: peerID.id, 
+error: error.localizedDescription))
+  bitchat\Noise\NoiseSessionManager.swift:157:                throw error
+  bitchat\Services\NoiseEncryptionService.swift:212:                loadedKey = key
+> bitchat\Services\NoiseEncryptionService.swift:213:                SecureLogger.logKeyOperation(.load, keyType: 
+"noiseStaticKey", success: true)
+  bitchat\Services\NoiseEncryptionService.swift:214:            } else {
+  bitchat\Services\NoiseEncryptionService.swift:215:                // Data corrupted, regenerate
+> bitchat\Services\NoiseEncryptionService.swift:216:                SecureLogger.warning("Noise static key data 
+corrupted, regenerating", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:217:                loadedKey = Self.generateAndSaveNoiseKey(keychain: 
+keychain)
+  bitchat\Services\NoiseEncryptionService.swift:225:            // Critical error - log but proceed with ephemeral key 
+(will be lost on restart)
+> bitchat\Services\NoiseEncryptionService.swift:226:            SecureLogger.error(NSError(domain: "Keychain", code: 
+-1),
+  bitchat\Services\NoiseEncryptionService.swift:227:                               context: "Keychain access denied - 
+using ephemeral identity", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:231:            // Recoverable error - use ephemeral key and warn
+> bitchat\Services\NoiseEncryptionService.swift:232:            SecureLogger.warning("Device locked or auth failed - 
+using ephemeral identity until unlocked", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:233:            loadedKey = Curve25519.KeyAgreement.PrivateKey()
+  bitchat\Services\NoiseEncryptionService.swift:236:            // Unexpected error - log and use ephemeral key
+> bitchat\Services\NoiseEncryptionService.swift:237:            SecureLogger.error(NSError(domain: "Keychain", code: 
+Int(status)),
+  bitchat\Services\NoiseEncryptionService.swift:238:                               context: "Unexpected keychain error 
+- using ephemeral identity", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:254:                loadedSigningKey = key
+> bitchat\Services\NoiseEncryptionService.swift:255:                SecureLogger.logKeyOperation(.load, keyType: 
+"ed25519SigningKey", success: true)
+  bitchat\Services\NoiseEncryptionService.swift:256:            } else {
+  bitchat\Services\NoiseEncryptionService.swift:257:                // Data corrupted, regenerate
+> bitchat\Services\NoiseEncryptionService.swift:258:                SecureLogger.warning("Ed25519 signing key data 
+corrupted, regenerating", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:259:                loadedSigningKey = 
+Self.generateAndSaveSigningKey(keychain: keychain)
+  bitchat\Services\NoiseEncryptionService.swift:267:            // Critical error - log but proceed with ephemeral key
+> bitchat\Services\NoiseEncryptionService.swift:268:            SecureLogger.error(NSError(domain: "Keychain", code: 
+-1),
+  bitchat\Services\NoiseEncryptionService.swift:269:                               context: "Keychain access denied - 
+using ephemeral signing key", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:273:            // Recoverable error - use ephemeral key and warn
+> bitchat\Services\NoiseEncryptionService.swift:274:            SecureLogger.warning("Device locked or auth failed - 
+using ephemeral signing key until unlocked", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:275:            loadedSigningKey = Curve25519.Signing.PrivateKey()
+  bitchat\Services\NoiseEncryptionService.swift:278:            // Unexpected error - log and use ephemeral key
+> bitchat\Services\NoiseEncryptionService.swift:279:            SecureLogger.error(NSError(domain: "Keychain", code: 
+Int(status)),
+  bitchat\Services\NoiseEncryptionService.swift:280:                               context: "Unexpected keychain error 
+- using ephemeral signing key", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:311:        case .success:
+> bitchat\Services\NoiseEncryptionService.swift:312:            SecureLogger.logKeyOperation(.create, keyType: 
+"noiseStaticKey", success: true)
+  bitchat\Services\NoiseEncryptionService.swift:313:        case .duplicateItem:
+  bitchat\Services\NoiseEncryptionService.swift:314:            // This shouldn't happen since we just tried to load, 
+but handle it
+> bitchat\Services\NoiseEncryptionService.swift:315:            SecureLogger.warning("Noise key already exists (race 
+condition?)", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:316:        default:
+  bitchat\Services\NoiseEncryptionService.swift:317:            // Save failed - log but continue with the key (it 
+will be ephemeral)
+> bitchat\Services\NoiseEncryptionService.swift:318:            SecureLogger.error(NSError(domain: "Keychain", code: 
+-1),
+  bitchat\Services\NoiseEncryptionService.swift:319:                               context: "Failed to persist noise 
+static key - identity will be lost on restart",
+  bitchat\Services\NoiseEncryptionService.swift:335:        case .success:
+> bitchat\Services\NoiseEncryptionService.swift:336:            SecureLogger.logKeyOperation(.create, keyType: 
+"ed25519SigningKey", success: true)
+  bitchat\Services\NoiseEncryptionService.swift:337:        case .duplicateItem:
+  bitchat\Services\NoiseEncryptionService.swift:338:            // This shouldn't happen since we just tried to load, 
+but handle it
+> bitchat\Services\NoiseEncryptionService.swift:339:            SecureLogger.warning("Signing key already exists (race 
+condition?)", category: .keychain)
+  bitchat\Services\NoiseEncryptionService.swift:340:        default:
+  bitchat\Services\NoiseEncryptionService.swift:341:            // Save failed - log but continue with the key (it 
+will be ephemeral)
+> bitchat\Services\NoiseEncryptionService.swift:342:            SecureLogger.error(NSError(domain: "Keychain", code: 
+-1),
+  bitchat\Services\NoiseEncryptionService.swift:343:                               context: "Failed to persist signing 
+key - identity will be lost on restart",
+  bitchat\Services\NoiseEncryptionService.swift:362:    /// Get our identity fingerprint
+> bitchat\Services\NoiseEncryptionService.swift:363:    func getIdentityFingerprint() -> String {
+> bitchat\Services\NoiseEncryptionService.swift:364:        
+staticIdentityPublicKey.rawRepresentation.sha256Fingerprint()
+  bitchat\Services\NoiseEncryptionService.swift:365:    }
+  bitchat\Services\NoiseEncryptionService.swift:376:        let deletedSigning = keychain.deleteIdentityKey(forKey: 
+"ed25519SigningKey")
+> bitchat\Services\NoiseEncryptionService.swift:377:        SecureLogger.logKeyOperation(.delete, keyType: "identity 
+keys", success: deletedStatic && deletedSigning)
+> bitchat\Services\NoiseEncryptionService.swift:378:        SecureLogger.warning("Panic mode activated - identity 
+cleared", category: .security)
+  bitchat\Services\NoiseEncryptionService.swift:379:        // Stop rekey timer
+  bitchat\Services\NoiseEncryptionService.swift:388:        } catch {
+> bitchat\Services\NoiseEncryptionService.swift:389:            SecureLogger.error(error, context: "Failed to sign 
+data")
+  bitchat\Services\NoiseEncryptionService.swift:390:            return nil
+  bitchat\Services\NoiseEncryptionService.swift:399:        } catch {
+> bitchat\Services\NoiseEncryptionService.swift:400:            SecureLogger.error(error, context: "Failed to verify 
+signature")
+  bitchat\Services\NoiseEncryptionService.swift:401:            return false
+  bitchat\Services\NoiseEncryptionService.swift:503:        guard peerID.isValid else {
+> bitchat\Services\NoiseEncryptionService.swift:504:            SecureLogger.warning(.authenticationFailed(peerID: 
+peerID.id))
+  bitchat\Services\NoiseEncryptionService.swift:505:            throw NoiseSecurityError.invalidPeerID
+  bitchat\Services\NoiseEncryptionService.swift:509:        guard rateLimiter.allowHandshake(from: peerID) else {
+> bitchat\Services\NoiseEncryptionService.swift:510:            SecureLogger.warning(.authenticationFailed(peerID: 
+"Rate limited: \(peerID)"))
+  bitchat\Services\NoiseEncryptionService.swift:511:            throw NoiseSecurityError.rateLimitExceeded
+  bitchat\Services\NoiseEncryptionService.swift:513:        
+> bitchat\Services\NoiseEncryptionService.swift:514:        SecureLogger.info(.handshakeStarted(peerID: peerID.id))
+  bitchat\Services\NoiseEncryptionService.swift:515:        
+  bitchat\Services\NoiseEncryptionService.swift:526:        guard peerID.isValid else {
+> bitchat\Services\NoiseEncryptionService.swift:527:            SecureLogger.warning(.authenticationFailed(peerID: 
+peerID.id))
+  bitchat\Services\NoiseEncryptionService.swift:528:            throw NoiseSecurityError.invalidPeerID
+  bitchat\Services\NoiseEncryptionService.swift:532:        guard 
+NoiseSecurityValidator.validateHandshakeMessageSize(message) else {
+> bitchat\Services\NoiseEncryptionService.swift:533:            SecureLogger.warning(.handshakeFailed(peerID: 
+peerID.id, error: "Message too large"))
+  bitchat\Services\NoiseEncryptionService.swift:534:            throw NoiseSecurityError.messageTooLarge
+  bitchat\Services\NoiseEncryptionService.swift:538:        guard rateLimiter.allowHandshake(from: peerID) else {
+> bitchat\Services\NoiseEncryptionService.swift:539:            SecureLogger.warning(.authenticationFailed(peerID: 
+"Rate limited: \(peerID)"))
+  bitchat\Services\NoiseEncryptionService.swift:540:            throw NoiseSecurityError.rateLimitExceeded
+  bitchat\Services\NoiseEncryptionService.swift:608:    /// Get fingerprint for a peer
+> bitchat\Services\NoiseEncryptionService.swift:609:    func getPeerFingerprint(_ peerID: PeerID) -> String? {
+  bitchat\Services\NoiseEncryptionService.swift:610:        return serviceQueue.sync {
+  bitchat\Services\NoiseEncryptionService.swift:635:        // Calculate fingerprint
+> bitchat\Services\NoiseEncryptionService.swift:636:        let fingerprint = 
+remoteStaticKey.rawRepresentation.sha256Fingerprint()
+  bitchat\Services\NoiseEncryptionService.swift:637:        
+  bitchat\Services\NoiseEncryptionService.swift:644:        // Log security event
+> bitchat\Services\NoiseEncryptionService.swift:645:        SecureLogger.info(.handshakeCompleted(peerID: peerID.id))
+  bitchat\Services\NoiseEncryptionService.swift:646:        
+  bitchat\Services\NoiseEncryptionService.swift:675:                try sessionManager.initiateRekey(for: peerID)
+> bitchat\Services\NoiseEncryptionService.swift:676:                SecureLogger.debug("Key rotation initiated for 
+peer: \(peerID)", category: .security)
+  bitchat\Services\NoiseEncryptionService.swift:677:                
+  bitchat\Services\NoiseEncryptionService.swift:680:            } catch {
+> bitchat\Services\NoiseEncryptionService.swift:681:                SecureLogger.error(error, context: "Failed to 
+initiate rekey for peer: \(peerID)", category: .session)
+  bitchat\Services\NoiseEncryptionService.swift:682:            }
+  bitchat\Services\BLE\BLEService.swift:380:        guard content.count <= maxMessageLength else {
+> bitchat\Services\BLE\BLEService.swift:381:            SecureLogger.error("Message too long: \(content.count) chars", 
+category: .session)
+  bitchat\Services\BLE\BLEService.swift:382:            return
+  bitchat\Services\BLE\BLEService.swift:403:        guard let signedPacket = noiseService.signPacket(basePacket) else {
+> bitchat\Services\BLE\BLEService.swift:404:            SecureLogger.error("❌ Failed to sign public message", 
+category: .security)
+  bitchat\Services\BLE\BLEService.swift:405:            return
+  bitchat\Services\BLE\BLEService.swift:494:                .map { CBUUID(nsuuid: $0) }
+> bitchat\Services\BLE\BLEService.swift:495:            SecureLogger.debug("🔍 Starting scan with \(validUUIDs.count) 
+UUIDs: \(validUUIDs.map { $0.uuidString.prefix(8) })", category: .session)
+  bitchat\Services\BLE\BLEService.swift:496:            centralManager?.scanForPeripherals(
+  bitchat\Services\BLE\BLEService.swift:632:    
+> bitchat\Services\BLE\BLEService.swift:633:    func getFingerprint(for peerID: PeerID) -> String? {
+  bitchat\Services\BLE\BLEService.swift:634:        return collectionsQueue.sync {
+> bitchat\Services\BLE\BLEService.swift:635:            return peers[peerID]?.noisePublicKey?.sha256Fingerprint()
+  bitchat\Services\BLE\BLEService.swift:636:        }
+  bitchat\Services\BLE\BLEService.swift:668:                TransferProgressManager.shared.cancel(id: transferId)
+> bitchat\Services\BLE\BLEService.swift:669:                SecureLogger.debug("🛑 Cancelled transfer 
+\(transferId.prefix(8))…", category: .session)
+  bitchat\Services\BLE\BLEService.swift:670:                self.messageQueue.async { [weak self] in
+  bitchat\Services\BLE\BLEService.swift:675:                TransferProgressManager.shared.cancel(id: transferId)
+> bitchat\Services\BLE\BLEService.swift:676:                SecureLogger.debug("🛑 Removed pending transfer 
+\(transferId.prefix(8))… before start", category: .session)
+  bitchat\Services\BLE\BLEService.swift:677:            }
+  bitchat\Services\BLE\BLEService.swift:698:            guard let payload = filePacket.encode() else {
+> bitchat\Services\BLE\BLEService.swift:699:                SecureLogger.error("❌ Failed to encode file packet for 
+broadcast", category: .session)
+  bitchat\Services\BLE\BLEService.swift:700:                return
+  bitchat\Services\BLE\BLEService.swift:715:            guard let signedPacket = self.noiseService.signPacket(packet) 
+else {
+> bitchat\Services\BLE\BLEService.swift:716:                SecureLogger.error("❌ Failed to sign broadcast file packet 
+- aborting", category: .security)
+  bitchat\Services\BLE\BLEService.swift:717:                return
+  bitchat\Services\BLE\BLEService.swift:724:
+> bitchat\Services\BLE\BLEService.swift:725:            SecureLogger.debug("📁 Broadcasting file transfer payload 
+bytes=\(payload.count)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:726:            self.broadcastPacket(packet, transferId: transferId)
+  bitchat\Services\BLE\BLEService.swift:734:            guard let payload = filePacket.encode() else {
+> bitchat\Services\BLE\BLEService.swift:735:                SecureLogger.error("❌ Failed to encode file packet for 
+private send", category: .session)
+  bitchat\Services\BLE\BLEService.swift:736:                return
+  bitchat\Services\BLE\BLEService.swift:738:            guard let recipientData = Data(hexString: peerID.id) else {
+> bitchat\Services\BLE\BLEService.swift:739:                SecureLogger.error("❌ Invalid recipient peer ID for file 
+transfer: \(peerID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:740:                return
+  bitchat\Services\BLE\BLEService.swift:757:            guard let signedPacket = self.noiseService.signPacket(packet) 
+else {
+> bitchat\Services\BLE\BLEService.swift:758:                SecureLogger.error("❌ Failed to sign private file packet - 
+aborting", category: .security)
+  bitchat\Services\BLE\BLEService.swift:759:                return
+  bitchat\Services\BLE\BLEService.swift:762:
+> bitchat\Services\BLE\BLEService.swift:763:            SecureLogger.debug("📁 Sending private file transfer to 
+\(peerID.id.prefix(8))… bytes=\(payload.count)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:764:            self.broadcastPacket(packet, transferId: transferId)
+  bitchat\Services\BLE\BLEService.swift:774:        if noiseService.hasEstablishedSession(with: peerID) {
+> bitchat\Services\BLE\BLEService.swift:775:            SecureLogger.debug("📤 Sending READ receipt for message 
+\(receipt.originalMessageID) to \(peerID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:776:            do {
+  bitchat\Services\BLE\BLEService.swift:789:            } catch {
+> bitchat\Services\BLE\BLEService.swift:790:                SecureLogger.error("Failed to send read receipt: \(error)")
+  bitchat\Services\BLE\BLEService.swift:791:            }
+  bitchat\Services\BLE\BLEService.swift:798:            if !noiseService.hasSession(with: peerID) { 
+initiateNoiseHandshake(with: peerID) }
+> bitchat\Services\BLE\BLEService.swift:799:            SecureLogger.debug("🕒 Queued READ receipt for \(peerID) until 
+handshake completes", category: .session)
+  bitchat\Services\BLE\BLEService.swift:800:        }
+  bitchat\Services\BLE\BLEService.swift:817:        guard let data = packet.toBinaryData(padding: padForBLE) else {
+> bitchat\Services\BLE\BLEService.swift:818:            SecureLogger.error("❌ Failed to convert packet to binary 
+data", category: .session)
+  bitchat\Services\BLE\BLEService.swift:819:            return
+  bitchat\Services\BLE\BLEService.swift:917:                self.pendingNotifications.append((data: data, centrals: 
+centrals))
+> bitchat\Services\BLE\BLEService.swift:918:                SecureLogger.debug("📋 Queued \(context) packet for retry 
+(pending=\(self.pendingNotifications.count))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:919:                return
+  bitchat\Services\BLE\BLEService.swift:922:            if attempt >= TransportConfig.bleNotificationRetryMaxAttempts {
+> bitchat\Services\BLE\BLEService.swift:923:                SecureLogger.error("❌ Dropping \(context) packet after 
+exhausting retry window (pending=\(self.pendingNotifications.count))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:924:                return
+  bitchat\Services\BLE\BLEService.swift:1051:                self.pendingDirectedRelays[recipientPeerID] = byMsg
+> bitchat\Services\BLE\BLEService.swift:1052:                SecureLogger.debug("🧳 Spooling directed packet for 
+\(recipientPeerID) mid=\(msgID.prefix(8))…", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1053:            }
+  bitchat\Services\BLE\BLEService.swift:1160:        guard accepted else {
+> bitchat\Services\BLE\BLEService.swift:1161:            SecureLogger.warning("🚫 Dropping file transfer from 
+unverified or unknown peer \(peerID.id.prefix(8))…", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1162:            return
+  bitchat\Services\BLE\BLEService.swift:1179:        guard let filePacket = BitchatFilePacket.decode(packet.payload) 
+else {
+> bitchat\Services\BLE\BLEService.swift:1180:            SecureLogger.error("❌ Failed to decode file transfer 
+payload", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1181:            return
+  bitchat\Services\BLE\BLEService.swift:1189:        guard FileTransferLimits.isValidPayload(filePacket.content.count) 
+else {
+> bitchat\Services\BLE\BLEService.swift:1190:            SecureLogger.warning("🚫 Dropping file transfer exceeding 
+size cap (\(filePacket.content.count) bytes)", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1191:            return
+  bitchat\Services\BLE\BLEService.swift:1194:        guard let mime = MimeType(filePacket.mimeType), mime.isAllowed 
+else {
+> bitchat\Services\BLE\BLEService.swift:1195:            SecureLogger.warning("🚫 MIME REJECT: '\(filePacket.mimeType 
+?? "<empty>")' not supported. Size=\(filePacket.content.count)b from \(peerID.id.prefix(8))...", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1196:            return
+  bitchat\Services\BLE\BLEService.swift:1201:            let prefix = filePacket.content.prefix(20).map { 
+String(format: "%02x", $0) }.joined(separator: " ")
+> bitchat\Services\BLE\BLEService.swift:1202:            SecureLogger.warning("🚫 MAGIC REJECT: MIME='\(mime)' 
+size=\(filePacket.content.count)b prefix=[\(prefix)] from \(peerID.id.prefix(8))...", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1203:            return
+  bitchat\Services\BLE\BLEService.swift:1255:
+> bitchat\Services\BLE\BLEService.swift:1256:        SecureLogger.debug("📁 Stored incoming media from 
+\(peerID.id.prefix(8))… -> \(destination.lastPathComponent)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1257:
+  bitchat\Services\BLE\BLEService.swift:1263:    func sendFavoriteNotification(to peerID: PeerID, isFavorite: Bool) {
+> bitchat\Services\BLE\BLEService.swift:1264:        SecureLogger.debug("🔔 sendFavoriteNotification called - peerID: 
+\(peerID), isFavorite: \(isFavorite)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1265:        
+  bitchat\Services\BLE\BLEService.swift:1271:            content += ":" + myNostrIdentity.npub
+> bitchat\Services\BLE\BLEService.swift:1272:            SecureLogger.debug("📝 Sending favorite notification with 
+Nostr npub: \(myNostrIdentity.npub)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1273:        }
+  bitchat\Services\BLE\BLEService.swift:1274:        
+> bitchat\Services\BLE\BLEService.swift:1275:        SecureLogger.debug("📤 Sending favorite notification to 
+\(peerID): \(content)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1276:        sendPrivateMessage(content, to: peerID, messageID: 
+UUID().uuidString)
+  bitchat\Services\BLE\BLEService.swift:1288:              let incomingTimestamp = TimeInterval(timestampString) else {
+> bitchat\Services\BLE\BLEService.swift:1289:            SecureLogger.warning("BLEService: Invalid georelays filename 
+format: \(fileName)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1290:            return
+  bitchat\Services\BLE\BLEService.swift:1296:        if incomingTimestampInt > localTimestamp {
+> bitchat\Services\BLE\BLEService.swift:1297:            SecureLogger.info("BLEService: Received newer georelays list 
+from \(senderNickname). Updating local cache.", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1298:            Task { @MainActor in
+  bitchat\Services\BLE\BLEService.swift:1302:        } else if incomingTimestampInt < localTimestamp {
+> bitchat\Services\BLE\BLEService.swift:1303:            SecureLogger.info("BLEService: \(senderNickname) is using an 
+older georelays list. Prompting to share.", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1304:            // Trigger local notification to user
+  bitchat\Services\BLE\BLEService.swift:1306:        } else {
+> bitchat\Services\BLE\BLEService.swift:1307:            SecureLogger.debug("BLEService: Received georelays list from 
+\(senderNickname) has same timestamp. Ignoring.", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1308:        }
+  bitchat\Services\BLE\BLEService.swift:1330:            } catch {
+> bitchat\Services\BLE\BLEService.swift:1331:                SecureLogger.error("Failed to send delivery ACK: 
+\(error)")
+  bitchat\Services\BLE\BLEService.swift:1332:            }
+  bitchat\Services\BLE\BLEService.swift:1339:            if !noiseService.hasSession(with: peerID) { 
+initiateNoiseHandshake(with: peerID) }
+> bitchat\Services\BLE\BLEService.swift:1340:            SecureLogger.debug("🕒 Queued DELIVERED ack for \(peerID) 
+until handshake completes", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1341:        }
+  bitchat\Services\BLE\BLEService.swift:1421:        if !candidate.path.hasPrefix(directory.path) {
+> bitchat\Services\BLE\BLEService.swift:1422:            SecureLogger.warning("⚠️ Path traversal blocked: 
+\(fileName)", category: .security)
+  bitchat\Services\BLE\BLEService.swift:1423:            return 
+directory.appendingPathComponent("blocked_\(UUID().uuidString)")
+  bitchat\Services\BLE\BLEService.swift:1464:        } catch {
+> bitchat\Services\BLE\BLEService.swift:1465:            SecureLogger.error("❌ Failed to persist incoming media: 
+\(error)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1466:            return nil
+  bitchat\Services\BLE\BLEService.swift:1470:    private func sendLeave() {
+> bitchat\Services\BLE\BLEService.swift:1471:        SecureLogger.debug("👋 Sending leave announcement", category: 
+.session)
+  bitchat\Services\BLE\BLEService.swift:1472:        let packet = BitchatPacket(
+  bitchat\Services\BLE\BLEService.swift:1512:        guard let payload = announcement.encode() else {
+> bitchat\Services\BLE\BLEService.swift:1513:            SecureLogger.error("❌ Failed to encode announce packet", 
+category: .session)
+  bitchat\Services\BLE\BLEService.swift:1514:            return
+  bitchat\Services\BLE\BLEService.swift:1529:        guard let signedPacket = noiseService.signPacket(packet) else {
+> bitchat\Services\BLE\BLEService.swift:1530:            SecureLogger.error("❌ Failed to sign announce packet", 
+category: .security)
+  bitchat\Services\BLE\BLEService.swift:1531:            return
+  bitchat\Services\BLE\BLEService.swift:1583:
+> bitchat\Services\BLE\BLEService.swift:1584:        SecureLogger.info(
+  bitchat\Services\BLE\BLEService.swift:1585:            "♻️ Central restore: peripherals=\(restoredPeripherals.count) 
+services=\(restoredServices.count) allowDuplicates=\(String(describing: allowDuplicates))",
+  bitchat\Services\BLE\BLEService.swift:1647:            .map { CBUUID(nsuuid: $0) }
+> bitchat\Services\BLE\BLEService.swift:1648:        SecureLogger.info("🔍 BLE Scanning started with 
+\(validUUIDs.count) UUIDs (AllowDuplicates: \(allowDuplicates))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1649:        
+  bitchat\Services\BLE\BLEService.swift:1754:        // Connect to the peripheral with options for faster connection
+> bitchat\Services\BLE\BLEService.swift:1755:        SecureLogger.debug("📱 Connect: \(advertisedName) 
+[RSSI:\(rssiValue)]", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1756:        
+  bitchat\Services\BLE\BLEService.swift:1773:            // Connection timed out - cancel it
+> bitchat\Services\BLE\BLEService.swift:1774:            SecureLogger.debug("⏱️ Timeout: \(advertisedName)", category: 
+.session)
+  bitchat\Services\BLE\BLEService.swift:1775:        central.cancelPeripheralConnection(peripheral)
+  bitchat\Services\BLE\BLEService.swift:1808:
+> bitchat\Services\BLE\BLEService.swift:1809:        SecureLogger.debug("✅ Connected: \(peripheral.name ?? "Unknown") 
+[\(peripheralID)]", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1810:        
+  bitchat\Services\BLE\BLEService.swift:1820:        
+> bitchat\Services\BLE\BLEService.swift:1821:        SecureLogger.debug("📱 Disconnect: \(peerID?.id ?? 
+peripheralID)\(error != nil ? " (\(error!.localizedDescription))" : "")", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1822:
+  bitchat\Services\BLE\BLEService.swift:1876:        
+> bitchat\Services\BLE\BLEService.swift:1877:        SecureLogger.error("❌ Failed to connect to peripheral: 
+\(peripheral.name ?? "Unknown") [\(peripheralID)] - Error: \(error?.localizedDescription ?? "Unknown")", category: 
+.session)
+  bitchat\Services\BLE\BLEService.swift:1878:        failureCounts[peripheralID, default: 0] += 1
+  bitchat\Services\BLE\BLEService.swift:1950:        lastGlobalConnectAttempt = Date()
+> bitchat\Services\BLE\BLEService.swift:1951:        SecureLogger.debug("⏩ Queue connect: \(candidate.name) 
+[RSSI:\(candidate.rssi)]", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1952:    }
+  bitchat\Services\BLE\BLEService.swift:1989:        if let error = error {
+> bitchat\Services\BLE\BLEService.swift:1990:            SecureLogger.error("❌ Error discovering services for 
+\(peripheral.name ?? "Unknown"): \(error.localizedDescription)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:1991:            // Retry service discovery after a delay
+  bitchat\Services\BLE\BLEService.swift:1999:        guard let services = peripheral.services else {
+> bitchat\Services\BLE\BLEService.swift:2000:            SecureLogger.warning("⚠️ No services discovered for 
+\(peripheral.name ?? "Unknown")", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2001:            return
+  bitchat\Services\BLE\BLEService.swift:2015:        if let error = error {
+> bitchat\Services\BLE\BLEService.swift:2016:            SecureLogger.error("❌ Error discovering characteristics for 
+\(peripheral.name ?? "Unknown"): \(error.localizedDescription)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2017:            return
+  bitchat\Services\BLE\BLEService.swift:2020:        guard let characteristic = service.characteristics?.first(where: 
+{ $0.uuid == BLEService.characteristicUUID }) else {
+> bitchat\Services\BLE\BLEService.swift:2021:            SecureLogger.warning("⚠️ No matching characteristic found for 
+\(peripheral.name ?? "Unknown")", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2022:            return
+  bitchat\Services\BLE\BLEService.swift:2037:        if !characteristic.properties.contains(.write) {
+> bitchat\Services\BLE\BLEService.swift:2038:            SecureLogger.warning("⚠️ Characteristic doesn't support 
+reliable writes (withResponse)!", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2039:        }
+  bitchat\Services\BLE\BLEService.swift:2050:            peripheral.setNotifyValue(true, for: characteristic)
+> bitchat\Services\BLE\BLEService.swift:2051:            SecureLogger.debug("🔔 Subscribed to notifications from 
+\(peripheral.name ?? "Unknown")", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2052:        } else {
+> bitchat\Services\BLE\BLEService.swift:2053:            SecureLogger.warning("⚠️ Characteristic does not support 
+notifications", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2054:        }
+  bitchat\Services\BLE\BLEService.swift:2058:        if let error = error {
+> bitchat\Services\BLE\BLEService.swift:2059:            SecureLogger.error("❌ Error receiving notification: 
+\(error.localizedDescription)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2060:            return
+  bitchat\Services\BLE\BLEService.swift:2063:        guard let data = characteristic.value, !data.isEmpty else {
+> bitchat\Services\BLE\BLEService.swift:2064:            SecureLogger.warning("⚠️ No data in notification", category: 
+.session)
+  bitchat\Services\BLE\BLEService.swift:2065:            return
+  bitchat\Services\BLE\BLEService.swift:2094:                .joined(separator: ", ")
+> bitchat\Services\BLE\BLEService.swift:2095:            SecureLogger.warning("⚠️ Dropped \(totalDropped) bytes from 
+BLE stream (prefixes: \(prefixSummary))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2096:        }
+  bitchat\Services\BLE\BLEService.swift:2098:        if result.reset {
+> bitchat\Services\BLE\BLEService.swift:2099:            SecureLogger.error("❌ Invalid BLE frame length; reset 
+notification stream", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2100:        }
+  bitchat\Services\BLE\BLEService.swift:2104:                let prefix = frame.prefix(16).map { String(format: 
+"%02x", $0) }.joined(separator: " ")
+> bitchat\Services\BLE\BLEService.swift:2105:                SecureLogger.error("❌ Failed to decode assembled 
+notification frame (len=\(frame.count), prefix=\(prefix))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2106:                continue
+  bitchat\Services\BLE\BLEService.swift:2115:        if packet.type != MessageType.announce.rawValue {
+> bitchat\Services\BLE\BLEService.swift:2116:            SecureLogger.debug("📦 Decoded notification packet type: 
+\(packet.type) from sender: \(senderID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2117:        }
+  bitchat\Services\BLE\BLEService.swift:2144:        if let error = error {
+> bitchat\Services\BLE\BLEService.swift:2145:            SecureLogger.error("❌ Write failed to \(peripheral.name ?? 
+peripheral.identifier.uuidString): \(error.localizedDescription)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2146:            // Don't retry - just log the error
+  bitchat\Services\BLE\BLEService.swift:2147:        } else {
+> bitchat\Services\BLE\BLEService.swift:2148:            SecureLogger.debug("✅ Write confirmed to \(peripheral.name ?? 
+peripheral.identifier.uuidString)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2149:        }
+  bitchat\Services\BLE\BLEService.swift:2157:    func peripheral(_ peripheral: CBPeripheral, didModifyServices 
+invalidatedServices: [CBService]) {
+> bitchat\Services\BLE\BLEService.swift:2158:        SecureLogger.warning("⚠️ Services modified for \(peripheral.name 
+?? peripheral.identifier.uuidString)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2159:        
+  bitchat\Services\BLE\BLEService.swift:2162:        // which would cause unnecessary disconnect/reconnect cycles.
+> bitchat\Services\BLE\BLEService.swift:2163:        SecureLogger.info("🔄 Re-discovering services for 
+\(peripheral.name ?? peripheral.identifier.uuidString)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2164:        peripheral.discoverServices([BLEService.serviceUUID, 
+BLEService.bitchatServiceUUID])
+  bitchat\Services\BLE\BLEService.swift:2168:        if let error = error {
+> bitchat\Services\BLE\BLEService.swift:2169:            SecureLogger.error("❌ Error updating notification state: 
+\(error.localizedDescription)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2170:        } else {
+> bitchat\Services\BLE\BLEService.swift:2171:            SecureLogger.debug("🔔 Notification state updated for 
+\(peripheral.name ?? peripheral.identifier.uuidString): \(characteristic.isNotifying ? "ON" : "OFF")", category: 
+.session)
+  bitchat\Services\BLE\BLEService.swift:2172:            // If notifications are now on, send an announce to ensure 
+this peer knows about us
+  bitchat\Services\BLE\BLEService.swift:2188:    func peripheralManagerDidUpdateState(_ peripheral: 
+CBPeripheralManager) {
+> bitchat\Services\BLE\BLEService.swift:2189:        SecureLogger.debug("📡 Peripheral manager state: 
+\(peripheral.state.rawValue)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2190:        
+  bitchat\Services\BLE\BLEService.swift:2207:            // Add service (advertising will start in didAdd delegate)
+> bitchat\Services\BLE\BLEService.swift:2208:            SecureLogger.info("🔧 Adding BLE service: 
+\(BLEService.serviceUUID.uuidString)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2209:            peripheral.add(service)
+  bitchat\Services\BLE\BLEService.swift:2217:
+> bitchat\Services\BLE\BLEService.swift:2218:        SecureLogger.info(
+  bitchat\Services\BLE\BLEService.swift:2219:            "♻️ Peripheral restore: services=\(restoredServices.count) 
+advertisingDataKeys=\(Array(restoredAdvertisement.keys))",
+  bitchat\Services\BLE\BLEService.swift:2240:        if let error = error {
+> bitchat\Services\BLE\BLEService.swift:2241:            SecureLogger.error("❌ Failed to add service: 
+\(error.localizedDescription)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2242:            return
+  bitchat\Services\BLE\BLEService.swift:2244:        
+> bitchat\Services\BLE\BLEService.swift:2245:        SecureLogger.debug("✅ Service added successfully, starting 
+advertising", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2246:        
+  bitchat\Services\BLE\BLEService.swift:2250:        
+> bitchat\Services\BLE\BLEService.swift:2251:        SecureLogger.debug("📡 Started advertising (LocalName: 
+\((adData[CBAdvertisementDataLocalNameKey] as? String) != nil ? "on" : "off"), ID: \(myPeerID.id.prefix(8))…)", 
+category: .session)
+  bitchat\Services\BLE\BLEService.swift:2252:    }
+  bitchat\Services\BLE\BLEService.swift:2254:    func peripheralManager(_ peripheral: CBPeripheralManager, central: 
+CBCentral, didSubscribeTo characteristic: CBCharacteristic) {
+> bitchat\Services\BLE\BLEService.swift:2255:        SecureLogger.debug("📥 Central subscribed: 
+\(central.identifier.uuidString)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2256:        subscribedCentrals.append(central)
+  bitchat\Services\BLE\BLEService.swift:2267:    func peripheralManager(_ peripheral: CBPeripheralManager, central: 
+CBCentral, didUnsubscribeFrom characteristic: CBCharacteristic) {
+> bitchat\Services\BLE\BLEService.swift:2268:        SecureLogger.debug("📤 Central unsubscribed: 
+\(central.identifier.uuidString)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2269:        subscribedCentrals.removeAll { $0.identifier == 
+central.identifier }
+  bitchat\Services\BLE\BLEService.swift:2272:        if peripheral.isAdvertising == false {
+> bitchat\Services\BLE\BLEService.swift:2273:            SecureLogger.debug("📡 Restarting advertising after central 
+unsubscribed", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2274:            peripheral.startAdvertising(buildAdvertisementData())
+  bitchat\Services\BLE\BLEService.swift:2307:    func peripheralManagerIsReady(toUpdateSubscribers peripheral: 
+CBPeripheralManager) {
+> bitchat\Services\BLE\BLEService.swift:2308:        SecureLogger.debug("📤 Peripheral manager ready to send more 
+notifications", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2309:        
+  bitchat\Services\BLE\BLEService.swift:2336:                    
+> bitchat\Services\BLE\BLEService.swift:2337:                    SecureLogger.debug("⚠️ Notification queue full again 
+after sending \(index) items. Re-queued \(remainingCount) items.", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2338:                    break  // Stop trying, wait for next ready callback
+  bitchat\Services\BLE\BLEService.swift:2341:                    if index % 5 == 0 { // Log periodically to avoid spam
+> bitchat\Services\BLE\BLEService.swift:2342:                        SecureLogger.debug("✅ Sent pending notification 
+\(index+1)/\(pending.count)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2343:                    }
+  bitchat\Services\BLE\BLEService.swift:2347:            if !self.pendingNotifications.isEmpty {
+> bitchat\Services\BLE\BLEService.swift:2348:                SecureLogger.debug("📋 Still have 
+\(self.pendingNotifications.count) pending notifications", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2349:            }
+  bitchat\Services\BLE\BLEService.swift:2355:        if requests.count > 1 {
+> bitchat\Services\BLE\BLEService.swift:2356:            SecureLogger.debug("📥 Received \(requests.count) write 
+requests from central", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2357:        }
+  bitchat\Services\BLE\BLEService.swift:2394:                if peekType != MessageType.announce.rawValue {
+> bitchat\Services\BLE\BLEService.swift:2395:                    SecureLogger.debug("📥 Accumulated write from central 
+\(centralUUID): size=\(combined.count) (+\(appendedBytes)) bytes (type=\(peekType)), offsets=\(offsets)", category: 
+.session)
+  bitchat\Services\BLE\BLEService.swift:2396:                }
+  bitchat\Services\BLE\BLEService.swift:2404:                if packet.type != MessageType.announce.rawValue {
+> bitchat\Services\BLE\BLEService.swift:2405:                    SecureLogger.debug("📦 Decoded (combined) packet 
+type: \(packet.type) from sender: \(senderID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2406:                }
+  bitchat\Services\BLE\BLEService.swift:2432:                    pendingWriteBuffers.removeValue(forKey: centralUUID)
+> bitchat\Services\BLE\BLEService.swift:2433:                    SecureLogger.warning("⚠️ Dropping oversized pending 
+write buffer (\(combined.count) bytes) for central \(centralUUID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2434:                }
+  bitchat\Services\BLE\BLEService.swift:2437:                    let prefix = raw.prefix(16).map { String(format: 
+"%02x", $0) }.joined(separator: " ")
+> bitchat\Services\BLE\BLEService.swift:2438:                    SecureLogger.error("❌ Failed to decode packet from 
+central (len=\(raw.count), prefix=\(prefix))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2439:                }
+  bitchat\Services\BLE\BLEService.swift:2460:        
+> bitchat\Services\BLE\BLEService.swift:2461:        SecureLogger.debug("📡 Advertising with UUID: 
+\(advertisingUUID.uuidString.prefix(8))… (legacy: \(legacyMode))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2462:        
+  bitchat\Services\BLE\BLEService.swift:2531:
+> bitchat\Services\BLE\BLEService.swift:2532:        SecureLogger.info(
+  bitchat\Services\BLE\BLEService.swift:2533:            "📊 BLE status [\(context)]: phase=\(appPhase) 
+central=\(centralState) scanning=\(isScanning) peripheral=\(peripheralState) advertising=\(isAdvertising) 
+connected=\(peerSummary.connected) known=\(peerSummary.known) 
+candidates=\(peerSummary.candidates)\(backgroundDescriptor)",
+  bitchat\Services\BLE\BLEService.swift:2621:        service.onPeerAuthenticated = { [weak self] peerID, fingerprint in
+> bitchat\Services\BLE\BLEService.swift:2622:            SecureLogger.debug("🔐 Noise session authenticated with 
+\(peerID), fingerprint: \(fingerprint.prefix(16))...")
+  bitchat\Services\BLE\BLEService.swift:2623:            self?.messageQueue.async { [weak self] in
+  bitchat\Services\BLE\BLEService.swift:2633:    private func refreshPeerIdentity() {
+> bitchat\Services\BLE\BLEService.swift:2634:        let fingerprint = noiseService.getIdentityFingerprint()
+  bitchat\Services\BLE\BLEService.swift:2635:        myPeerID = PeerID(str: fingerprint.prefix(16))
+  bitchat\Services\BLE\BLEService.swift:2667:        } catch {
+> bitchat\Services\BLE\BLEService.swift:2668:            SecureLogger.error("Failed to send verification payload: 
+\(error)")
+  bitchat\Services\BLE\BLEService.swift:2669:        }
+  bitchat\Services\BLE\BLEService.swift:2759:                    if newSize > capBytes {
+> bitchat\Services\BLE\BLEService.swift:2760:                        SecureLogger.warning("⚠️ Dropping oversized write 
+chunk (\(newSize)B) for peripheral \(uuid)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2761:                    } else {
+  bitchat\Services\BLE\BLEService.swift:2773:                            if removedBytes > 0 {
+> bitchat\Services\BLE\BLEService.swift:2774:                                SecureLogger.warning("📉 Trimmed pending 
+write buffer for \(uuid) by \(removedBytes)B to \(total)B", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2775:                            }
+  bitchat\Services\BLE\BLEService.swift:2848:    private func sendPrivateMessage(_ content: String, to recipientID: 
+PeerID, messageID: String) {
+> bitchat\Services\BLE\BLEService.swift:2849:        SecureLogger.debug("📨 Sending PM to \(recipientID): 
+\(content.prefix(30))...", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2850:        
+  bitchat\Services\BLE\BLEService.swift:2857:                guard let tlvData = privateMessage.encode() else {
+> bitchat\Services\BLE\BLEService.swift:2858:                    SecureLogger.error("Failed to encode private message 
+with TLV")
+  bitchat\Services\BLE\BLEService.swift:2859:                    return
+  bitchat\Services\BLE\BLEService.swift:2901:            } catch {
+> bitchat\Services\BLE\BLEService.swift:2902:                SecureLogger.error("Failed to encrypt message: \(error)")
+  bitchat\Services\BLE\BLEService.swift:2903:            }
+  bitchat\Services\BLE\BLEService.swift:2905:            // Queue message for sending after handshake completes
+> bitchat\Services\BLE\BLEService.swift:2906:            SecureLogger.debug("🤝 No session with \(recipientID), 
+initiating handshake and queueing message", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2907:            
+  bitchat\Services\BLE\BLEService.swift:2944:        } catch {
+> bitchat\Services\BLE\BLEService.swift:2945:            SecureLogger.error("Failed to initiate handshake: \(error)")
+  bitchat\Services\BLE\BLEService.swift:2946:        }
+  bitchat\Services\BLE\BLEService.swift:2958:        
+> bitchat\Services\BLE\BLEService.swift:2959:        SecureLogger.debug("📤 Sending \(messages.count) pending messages 
+after handshake to \(peerID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2960:        
+  bitchat\Services\BLE\BLEService.swift:2966:                guard let tlvData = privateMessage.encode() else {
+> bitchat\Services\BLE\BLEService.swift:2967:                    SecureLogger.error("Failed to encode pending private 
+message TLV")
+  bitchat\Services\BLE\BLEService.swift:2968:                    continue
+  bitchat\Services\BLE\BLEService.swift:2994:
+> bitchat\Services\BLE\BLEService.swift:2995:                SecureLogger.debug("✅ Sent pending message \(messageID) 
+to \(peerID) after handshake", category: .session)
+  bitchat\Services\BLE\BLEService.swift:2996:            } catch {
+> bitchat\Services\BLE\BLEService.swift:2997:                SecureLogger.error("Failed to send pending message after 
+handshake: \(error)")
+  bitchat\Services\BLE\BLEService.swift:2998:
+  bitchat\Services\BLE\BLEService.swift:3032:        if let transferId = context.transferId {
+> bitchat\Services\BLE\BLEService.swift:3033:            SecureLogger.debug("🚦 Queued media transfer 
+\(transferId.prefix(8))… waiting for slot", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3034:        } else {
+> bitchat\Services\BLE\BLEService.swift:3035:            SecureLogger.debug("🚦 Queued fragment transfer waiting for 
+slot", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3036:        }
+  bitchat\Services\BLE\BLEService.swift:3286:                fragmentMetadata[key] = (originalType, total, Date())
+> bitchat\Services\BLE\BLEService.swift:3287:                SecureLogger.debug("📦 Started fragment assembly 
+id=\(String(format: "%016llx", fragU64)) total=\(total)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3288:            }
+  bitchat\Services\BLE\BLEService.swift:3301:                // Exceeds size limit - evict this assembly
+> bitchat\Services\BLE\BLEService.swift:3302:                SecureLogger.warning(
+  bitchat\Services\BLE\BLEService.swift:3303:                    "🚫 Fragment assembly exceeds size limit 
+(\(projectedSize) bytes > \(assemblyLimit)), evicting. Type=\(originalType) Index=\(index)/\(total)",
+  bitchat\Services\BLE\BLEService.swift:3313:            incomingFragments[key]?[index] = Data(fragmentData)
+> bitchat\Services\BLE\BLEService.swift:3314:            SecureLogger.debug("📦 Fragment \(index + 1)/\(total) 
+(len=\(fragmentData.count)) for id=\(String(format: "%016llx", fragU64))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3315:
+  bitchat\Services\BLE\BLEService.swift:3337:        if var originalPacket = BinaryProtocol.decode(reassembled) {
+> bitchat\Services\BLE\BLEService.swift:3338:            SecureLogger.debug("✅ Reassembled packet id=\(String(format: 
+"%016llx", fragU64)) type=\(originalPacket.type) bytes=\(reassembled.count)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3339:            originalPacket.ttl = 0
+  bitchat\Services\BLE\BLEService.swift:3341:        } else {
+> bitchat\Services\BLE\BLEService.swift:3342:            SecureLogger.error("❌ Failed to decode reassembled packet 
+(type=\(originalType), total=\(total))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3343:        }
+  bitchat\Services\BLE\BLEService.swift:3375:            // Log packet details for debugging
+> bitchat\Services\BLE\BLEService.swift:3376:            SecureLogger.debug("📦 Handling packet type \(packet.type) 
+from \(senderID), messageID: \(messageID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3377:        }
+  bitchat\Services\BLE\BLEService.swift:3387:            if packet.type != MessageType.announce.rawValue {
+> bitchat\Services\BLE\BLEService.swift:3388:                SecureLogger.debug("⚠️ Duplicate packet ignored: 
+\(messageID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3389:            }
+  bitchat\Services\BLE\BLEService.swift:3446:        case .none:
+> bitchat\Services\BLE\BLEService.swift:3447:            SecureLogger.warning("⚠️ Unknown message type: 
+\(packet.type)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3448:            break
+  bitchat\Services\BLE\BLEService.swift:3491:        guard let announcement = AnnouncementPacket.decode(from: 
+packet.payload) else {
+> bitchat\Services\BLE\BLEService.swift:3492:            SecureLogger.error("❌ Failed to decode announce packet from 
+\(peerID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3493:            return
+  bitchat\Services\BLE\BLEService.swift:3499:        if derivedFromKey != peerID {
+> bitchat\Services\BLE\BLEService.swift:3500:            SecureLogger.warning("⚠️ Announce sender mismatch: derived 
+\(derivedFromKey.id.prefix(8))… vs packet \(peerID.id.prefix(8))…", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3501:
+  bitchat\Services\BLE\BLEService.swift:3516:            if packet.timestamp < cutoffMs {
+> bitchat\Services\BLE\BLEService.swift:3517:                SecureLogger.debug("⏰ Ignoring stale announce from 
+\(peerID.id.prefix(8))… (age: \(Double(nowMs - packet.timestamp) / 1000.0)s)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3518:                return
+  bitchat\Services\BLE\BLEService.swift:3529:            if !verifiedAnnounce {
+> bitchat\Services\BLE\BLEService.swift:3530:                SecureLogger.warning("⚠️ Signature verification for 
+announce failed \(peerID.id.prefix(8))", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3531:            }
+  bitchat\Services\BLE\BLEService.swift:3533:        if let existingKey = existingPeerForVerify?.noisePublicKey, 
+existingKey != announcement.noisePublicKey {
+> bitchat\Services\BLE\BLEService.swift:3534:            SecureLogger.warning("⚠️ Announce key mismatch for 
+\(peerID.id.prefix(8))… — keeping unverified", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3535:            verifiedAnnounce = false
+  bitchat\Services\BLE\BLEService.swift:3568:                    #if DEBUG
+> bitchat\Services\BLE\BLEService.swift:3569:                    SecureLogger.debug("🔓 Legacy mode: accepting 
+unverified announce from \(peerID.id.prefix(8))…", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3570:                    #endif
+  bitchat\Services\BLE\BLEService.swift:3571:                } else {
+> bitchat\Services\BLE\BLEService.swift:3572:                    SecureLogger.warning("❌ Ignoring unverified announce 
+from \(peerID.id.prefix(8))…", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3573:                    return
+  bitchat\Services\BLE\BLEService.swift:3605:                if existingPeer == nil {
+> bitchat\Services\BLE\BLEService.swift:3606:                    SecureLogger.debug("🆕 New peer: 
+\(announcement.nickname)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3607:                } else if wasDisconnected {
+  bitchat\Services\BLE\BLEService.swift:3611:                    } else {
+> bitchat\Services\BLE\BLEService.swift:3612:                        SecureLogger.debug("🔄 Peer 
+\(announcement.nickname) reconnected", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3613:                        lastReconnectLogAt[peerID] = now
+  bitchat\Services\BLE\BLEService.swift:3615:                } else if existingPeer?.nickname != announcement.nickname 
+{
+> bitchat\Services\BLE\BLEService.swift:3616:                    SecureLogger.debug("🔄 Peer \(peerID) changed 
+nickname: \(existingPeer?.nickname ?? "Unknown") -> \(announcement.nickname)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3617:                }
+  bitchat\Services\BLE\BLEService.swift:3622:        identityManager.upsertCryptographicIdentity(
+> bitchat\Services\BLE\BLEService.swift:3623:            fingerprint: announcement.noisePublicKey.sha256Fingerprint(),
+  bitchat\Services\BLE\BLEService.swift:3624:            noisePublicKey: announcement.noisePublicKey,
+  bitchat\Services\BLE\BLEService.swift:3677:        guard let req = RequestSyncPacket.decode(from: packet.payload) 
+else {
+> bitchat\Services\BLE\BLEService.swift:3678:            SecureLogger.warning("⚠️ Malformed REQUEST_SYNC from 
+\(peerID)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3679:            return
+  bitchat\Services\BLE\BLEService.swift:3705:                if packet.timestamp < cutoffMs {
+> bitchat\Services\BLE\BLEService.swift:3706:                    SecureLogger.debug("⏰ Ignoring stale broadcast 
+message from \(peerID.id.prefix(8))… (age: \(Double(nowMs - packet.timestamp) / 1000.0)s)", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3707:                    return
+  bitchat\Services\BLE\BLEService.swift:3773:        guard accepted else {
+> bitchat\Services\BLE\BLEService.swift:3774:            SecureLogger.warning("🚫 Dropping public message from 
+unverified or unknown peer \(peerID.id.prefix(8))…", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3775:            return
+  bitchat\Services\BLE\BLEService.swift:3778:        guard let content = String(data: packet.payload, encoding: .utf8) 
+else {
+> bitchat\Services\BLE\BLEService.swift:3779:            SecureLogger.error("❌ Failed to decode message payload as 
+UTF-8", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3780:            return
+  bitchat\Services\BLE\BLEService.swift:3786:        let pathTag = hasDirectLink ? "direct" : "mesh"
+> bitchat\Services\BLE\BLEService.swift:3787:        SecureLogger.debug("💬 [\(senderNickname)] TTL:\(packet.ttl) 
+(\(pathTag)): \(String(content.prefix(50)))\(content.count > 50 ? "..." : "")", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3788:
+  bitchat\Services\BLE\BLEService.swift:3828:            } catch {
+> bitchat\Services\BLE\BLEService.swift:3829:                SecureLogger.error("Failed to process handshake: 
+\(error)")
+  bitchat\Services\BLE\BLEService.swift:3830:                // Try initiating a new handshake
+  bitchat\Services\BLE\BLEService.swift:3838:    private func handleNoiseEncrypted(_ packet: BitchatPacket, from 
+peerID: PeerID) {
+> bitchat\Services\BLE\BLEService.swift:3839:        SecureLogger.debug("🔐 handleNoiseEncrypted called for packet 
+from \(peerID)")
+  bitchat\Services\BLE\BLEService.swift:3840:        
+  bitchat\Services\BLE\BLEService.swift:3841:        guard let recipientID = PeerID(hexData: packet.recipientID) else {
+> bitchat\Services\BLE\BLEService.swift:3842:            SecureLogger.warning("⚠️ Encrypted message has no recipient 
+ID", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3843:            return
+  bitchat\Services\BLE\BLEService.swift:3846:        if recipientID != myPeerID {
+> bitchat\Services\BLE\BLEService.swift:3847:            SecureLogger.debug("🔐 Encrypted message not for me (for 
+\(recipientID), I am \(myPeerID))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3848:            return
+  bitchat\Services\BLE\BLEService.swift:3888:            case .fileTransfer:
+> bitchat\Services\BLE\BLEService.swift:3889:                SecureLogger.debug("📁 Received encrypted file transfer 
+from \(peerID), payload size: \(payloadData.count) bytes")
+  bitchat\Services\BLE\BLEService.swift:3890:                let ts = Date(timeIntervalSince1970: 
+Double(packet.timestamp) / 1000)
+  bitchat\Services\BLE\BLEService.swift:3894:            case .none:
+> bitchat\Services\BLE\BLEService.swift:3895:                SecureLogger.warning("⚠️ Unknown noise payload type: 
+\(payloadType)")
+  bitchat\Services\BLE\BLEService.swift:3896:            }
+  bitchat\Services\BLE\BLEService.swift:3899:            // Trigger a handshake so future messages can be decrypted.
+> bitchat\Services\BLE\BLEService.swift:3900:            SecureLogger.debug("🔑 Encrypted message from \(peerID) 
+without session; initiating handshake")
+  bitchat\Services\BLE\BLEService.swift:3901:            if !noiseService.hasSession(with: peerID) {
+  bitchat\Services\BLE\BLEService.swift:3906:            // This handles cases where session state got out of sync 
+(nonce mismatch, etc.)
+> bitchat\Services\BLE\BLEService.swift:3907:            SecureLogger.error("❌ Failed to decrypt message from 
+\(peerID): \(error) - clearing session and re-initiating handshake")
+  bitchat\Services\BLE\BLEService.swift:3908:            noiseService.removeSession(for: peerID)
+  bitchat\Services\BLE\BLEService.swift:3921:        guard !payloads.isEmpty else { return }
+> bitchat\Services\BLE\BLEService.swift:3922:        SecureLogger.debug("📤 Sending \(payloads.count) pending noise 
+payloads to \(peerID) after handshake", category: .session)
+  bitchat\Services\BLE\BLEService.swift:3923:        for payload in payloads {
+  bitchat\Services\BLE\BLEService.swift:3936:            } catch {
+> bitchat\Services\BLE\BLEService.swift:3937:                SecureLogger.error("❌ Failed to send pending noise 
+payload to \(peerID): \(error)")
+  bitchat\Services\BLE\BLEService.swift:3938:            }
+  bitchat\Services\BLE\BLEService.swift:4089:                    if age > retention {
+> bitchat\Services\BLE\BLEService.swift:4090:                        SecureLogger.debug("🗑️ Removing stale peer after 
+reachability window: \(peerID) (\(peer.nickname))", category: .session)
+  bitchat\Services\BLE\BLEService.swift:4091:                        // Also remove any stored announcement from sync 
+candidates
+
+

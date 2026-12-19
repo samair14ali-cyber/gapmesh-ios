@@ -1,0 +1,16 @@
+﻿
+bitchat\Services\BLE\BLEService.swift:410:        messageDeduplicator.markProcessed(dedupID)
+bitchat\Services\BLE\BLEService.swift:723:            self.messageDeduplicator.markProcessed(dedupID)
+bitchat\Services\BLE\BLEService.swift:2581:    private func forwardAlongRouteIfNeeded(_ packet: BitchatPacket) -> Bool 
+{
+bitchat\Services\BLE\BLEService.swift:3396:        if packet.type != MessageType.fragment.rawValue && 
+!allowSelfSyncReplay && messageDeduplicator.contains(messageID) {
+bitchat\Services\BLE\BLEService.swift:3404:            let connectedCount = collectionsQueue.sync { 
+peers.values.filter { if packet.type != MessageType.fragment.rawValue && !allowSelfSyncReplay && 
+messageDeduplicator.contains(messageID) {
+bitchat\Services\BLE\BLEService.swift:3471:        if forwardAlongRouteIfNeeded(packet) {
+bitchat\Services\BLE\BLEService.swift:3486:            messageDeduplicator.markProcessed(messageID)
+bitchat\Services\BLE\BLEService.swift:3690:        let shouldSendBack = !messageDeduplicator.contains(announceBackID)
+bitchat\Services\BLE\BLEService.swift:3692:            messageDeduplicator.markProcessed(announceBackID)
+
+

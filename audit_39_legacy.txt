@@ -1,0 +1,14 @@
+﻿
+  bitchat\Services\NoiseEncryptionService.swift:459:        // Create canonical packet bytes for signing
+> bitchat\Services\NoiseEncryptionService.swift:460:        guard let packetData = 
+packet.toBinaryDataForSigning(legacyFormat: UserDefaults.standard.isLegacyCompatibilityEnabled) else {
+  bitchat\Services\NoiseEncryptionService.swift:461:            return nil
+  bitchat\Views\AppInfoView.swift:301:struct LegacyCompatibilityToggle: View {
+> bitchat\Views\AppInfoView.swift:302:    @State private var isEnabled = 
+UserDefaults.standard.isLegacyCompatibilityEnabled
+  bitchat\Views\AppInfoView.swift:303:    @Environment(\.colorScheme) var colorScheme
+  bitchat\Views\AppInfoView.swift:327:                .onChange(of: isEnabled) { _, newValue in
+> bitchat\Views\AppInfoView.swift:328:                    UserDefaults.standard.isLegacyCompatibilityEnabled = newValue
+  bitchat\Views\AppInfoView.swift:329:                }
+
+

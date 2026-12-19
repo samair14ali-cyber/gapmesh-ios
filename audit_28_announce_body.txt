@@ -1,0 +1,170 @@
+﻿            guard decision.shouldRelay else { return }
+            let work = DispatchWorkItem { [weak self] in
+                guard let self = self else { return }
+                // Remove scheduled task before executing
+                self.collectionsQueue.async(flags: .barrier) { [weak self] in
+                    _ = self?.scheduledRelays.removeValue(forKey: messageID)
+                }
+                var relayPacket = packet
+                relayPacket.ttl = decision.newTTL
+                self.broadcastPacket(relayPacket)
+            }
+            // Track the scheduled relay so duplicates can cancel it
+            collectionsQueue.async(flags: .barrier) { [weak self] in
+                self?.scheduledRelays[messageID] = work
+            }
+            messageQueue.asyncAfter(deadline: .now() + .milliseconds(decision.delayMs), execute: work)
+        }
+    }
+    
+    private func handleAnnounce(_ packet: BitchatPacket, from peerID: PeerID) {
+        guard let announcement = AnnouncementPacket.decode(from: packet.payload) else {
+            SecureLogger.error("â‌Œ Failed to decode announce packet from \(peerID)", category: .session)
+            return
+        }
+        
+        // Verify that the sender's derived ID from the announced noise public key matches the packet senderID
+        // This helps detect relayed or spoofed announces. Only warn in release; assert in debug.
+        let derivedFromKey = PeerID(publicKey: announcement.noisePublicKey)
+        if derivedFromKey != peerID {
+            SecureLogger.warning("âڑ ï¸ڈ Announce sender mismatch: derived \(derivedFromKey.id.prefix(8))â€¦ vs packet \(peerID.id.prefix(8))â€¦", category: .security)
+
+        }
+        
+        // Don't add ourselves as a peer
+        if peerID == myPeerID {
+            return
+        }
+
+        // Reject stale announces to prevent ghost peers from appearing
+        // Use same 15-minute window as gossip sync (900 seconds)
+        let maxAnnounceAgeSeconds: TimeInterval = 900
+        let nowMs = UInt64(Date().timeIntervalSince1970 * 1000)
+        let ageThresholdMs = UInt64(maxAnnounceAgeSeconds * 1000)
+        if nowMs >= ageThresholdMs {
+            let cutoffMs = nowMs - ageThresholdMs
+            if packet.timestamp < cutoffMs {
+                SecureLogger.debug("âڈ° Ignoring stale announce from \(peerID.id.prefix(8))â€¦ (age: \(Double(nowMs - packet.timestamp) / 1000.0)s)", category: .session)
+                return
+            }
+        }
+
+        // Suppress announce logs to reduce noise
+
+        // Precompute signature verification outside barrier to reduce contention
+        let existingPeerForVerify = collectionsQueue.sync { peers[peerID] }
+        var verifiedAnnounce = false
+        if packet.signature != nil {
+            verifiedAnnounce = noiseService.verifyPacketSignature(packet, publicKey: announcement.signingPublicKey)
+            if !verifiedAnnounce {
+                SecureLogger.warning("âڑ ï¸ڈ Signature verification for announce failed \(peerID.id.prefix(8))", category: .security)
+            }
+        }
+        if let existingKey = existingPeerForVerify?.noisePublicKey, existingKey != announcement.noisePublicKey {
+            SecureLogger.warning("âڑ ï¸ڈ Announce key mismatch for \(peerID.id.prefix(8))â€¦ â€” keeping unverified", category: .security)
+            verifiedAnnounce = false
+        }
+
+        // Track if this is a new or reconnected peer
+        var isNewPeer = false
+        var isReconnectedPeer = false
+        let directLinkState = linkState(for: peerID)
+        
+        collectionsQueue.sync(flags: .barrier) {
+            // Check if we have an actual BLE connection to this peer
+            let hasPeripheralConnection = directLinkState.hasPeripheral
+            
+            // Check if this peer is subscribed to us as a central
+            // Note: We can't identify which specific central is which peer without additional mapping
+            let hasCentralSubscription = directLinkState.hasCentral
+            
+            // Direct announces arrive with full TTL (no prior hop)
+            let isDirectAnnounce = (packet.ttl == messageTTL)
+            
+            // Check if we already have this peer (might be reconnecting)
+            let existingPeer = peers[peerID]
+            let wasDisconnected = existingPeer?.isConnected == false
+            
+            // Set flags for use outside the sync block
+            isNewPeer = (existingPeer == nil)
+            isReconnectedPeer = wasDisconnected
+            
+            // Use precomputed verification result
+            let verified = verifiedAnnounce
+
+            // Require verified announce when legacy mode is off
+            if !verified {
+                if UserDefaults.standard.isLegacyCompatibilityEnabled {
+                    #if DEBUG
+                    SecureLogger.debug("ًں”“ Legacy mode: accepting unverified announce from \(peerID.id.prefix(8))â€¦", category: .security)
+                    #endif
+                } else {
+                    SecureLogger.warning("â‌Œ Ignoring unverified announce from \(peerID.id.prefix(8))â€¦", category: .security)
+                    return
+                }
+            }
+
+            // Update or create peer info
+            if let existing = existingPeer, existing.isConnected {
+                // Update lastSeen and identity info
+                peers[peerID] = PeerInfo(
+                    peerID: existing.peerID,
+                    nickname: announcement.nickname,
+                    isConnected: isDirectAnnounce || hasPeripheralConnection || hasCentralSubscription,
+                    noisePublicKey: announcement.noisePublicKey,
+                    signingPublicKey: announcement.signingPublicKey,
+                    isVerifiedNickname: verified,
+                    lastSeen: Date()
+                )
+            } else {
+                // New peer or reconnecting peer
+                peers[peerID] = PeerInfo(
+                    peerID: peerID,
+                    nickname: announcement.nickname,
+                    isConnected: isDirectAnnounce || hasPeripheralConnection || hasCentralSubscription,
+                    noisePublicKey: announcement.noisePublicKey,
+                    signingPublicKey: announcement.signingPublicKey,
+                    isVerifiedNickname: verified,
+                    lastSeen: Date()
+                )
+            }
+            
+            // Log connection status only for direct connectivity changes; debounce to reduce spam
+            if isDirectAnnounce || hasPeripheralConnection || hasCentralSubscription {
+                let now = Date()
+                if existingPeer == nil {
+                    SecureLogger.debug("ًں†• New peer: \(announcement.nickname)", category: .session)
+                } else if wasDisconnected {
+                    // Debounce 'reconnected' logs within short window
+                    if let last = lastReconnectLogAt[peerID], now.timeIntervalSince(last) < TransportConfig.bleReconnectLogDebounceSeconds {
+                        // Skip duplicate log
+                    } else {
+                        SecureLogger.debug("ًں”„ Peer \(announcement.nickname) reconnected", category: .session)
+                        lastReconnectLogAt[peerID] = now
+                    }
+                } else if existingPeer?.nickname != announcement.nickname {
+                    SecureLogger.debug("ًں”„ Peer \(peerID) changed nickname: \(existingPeer?.nickname ?? "Unknown") -> \(announcement.nickname)", category: .session)
+                }
+            }
+        }
+
+        // Persist cryptographic identity and signing key for robust offline verification
+        identityManager.upsertCryptographicIdentity(
+            fingerprint: announcement.noisePublicKey.sha256Fingerprint(),
+            noisePublicKey: announcement.noisePublicKey,
+            signingPublicKey: announcement.signingPublicKey,
+            claimedNickname: announcement.nickname
+        )
+
+        // Record this announce for lightweight rebroadcast buffer (exclude self)
+        // (recentAnnounces has been removed in the refactor)
+
+        // Notify UI on main thread
+        notifyUI { [weak self] in
+            guard let self = self else { return }
+            
+            // Get current peer list (after addition)
+            let currentPeerIDs = self.collectionsQueue.sync { self.currentPeerIDs }
+            
+            // Only notify of connection for new or reconnected peers when it is a direct announce
+            if (packet.ttl == self.messageTTL) && (isNewPeer || isReconnectedPeer) {

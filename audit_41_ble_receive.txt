@@ -1,0 +1,200 @@
+﻿        // Store characteristic in our consolidated structure
+        let peripheralID = peripheral.identifier.uuidString
+        if var state = peripherals[peripheralID] {
+            state.characteristic = characteristic
+            peripherals[peripheralID] = state
+        }
+        
+        // Subscribe for notifications
+        if characteristic.properties.contains(.notify) {
+            peripheral.setNotifyValue(true, for: characteristic)
+            SecureLogger.debug("ًں”” Subscribed to notifications from \(peripheral.name ?? "Unknown")", category: .session)
+        } else {
+            SecureLogger.warning("âڑ ï¸ڈ Characteristic does not support notifications", category: .session)
+        }
+    }
+    
+    func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
+        if let error = error {
+            SecureLogger.error("â‌Œ Error receiving notification: \(error.localizedDescription)", category: .session)
+            return
+        }
+        
+        guard let data = characteristic.value, !data.isEmpty else {
+            SecureLogger.warning("âڑ ï¸ڈ No data in notification", category: .session)
+            return
+        }
+
+        bufferNotificationChunk(data, from: peripheral)
+    }
+
+    private func bufferNotificationChunk(_ chunk: Data, from peripheral: CBPeripheral) {
+        let peripheralUUID = peripheral.identifier.uuidString
+
+        var state = peripherals[peripheralUUID] ?? PeripheralState(
+            peripheral: peripheral,
+            characteristic: nil,
+            peerID: nil,
+            isConnecting: false,
+            isConnected: peripheral.state == .connected,
+            lastConnectionAttempt: nil,
+            assembler: NotificationStreamAssembler()
+        )
+
+        var assembler = state.assembler
+        let result = assembler.append(chunk)
+        state.assembler = assembler
+        peripherals[peripheralUUID] = state
+
+        if !result.droppedPrefixes.isEmpty {
+            let totalDropped = result.droppedPrefixes.values.reduce(0, +)
+            let prefixSummary = result.droppedPrefixes
+                .sorted { $0.value > $1.value }
+                .map { String(format: "%02xأ—%d", $0.key, $0.value) }
+                .joined(separator: ", ")
+            SecureLogger.warning("âڑ ï¸ڈ Dropped \(totalDropped) bytes from BLE stream (prefixes: \(prefixSummary))", category: .session)
+        }
+
+        if result.reset {
+            SecureLogger.error("â‌Œ Invalid BLE frame length; reset notification stream", category: .session)
+        }
+
+        for frame in result.frames {
+            guard let packet = BinaryProtocol.decode(frame) else {
+                let prefix = frame.prefix(16).map { String(format: "%02x", $0) }.joined(separator: " ")
+                SecureLogger.error("â‌Œ Failed to decode assembled notification frame (len=\(frame.count), prefix=\(prefix))", category: .session)
+                continue
+            }
+            processNotificationPacket(packet, from: peripheral, peripheralUUID: peripheralUUID)
+        }
+    }
+
+    private func processNotificationPacket(_ packet: BitchatPacket, from peripheral: CBPeripheral, peripheralUUID: String) {
+        let senderID = PeerID(hexData: packet.senderID)
+
+        if packet.type != MessageType.announce.rawValue {
+            SecureLogger.debug("ًں“¦ Decoded notification packet type: \(packet.type) from sender: \(senderID)", category: .session)
+        }
+
+        if packet.type == MessageType.announce.rawValue {
+            if packet.ttl == messageTTL {
+                if var state = peripherals[peripheralUUID] {
+                    state.peerID = senderID
+                    peripherals[peripheralUUID] = state
+                }
+                peerToPeripheralUUID[senderID] = peripheralUUID
+                registerDirectLink(with: senderID)
+            }
+
+            let msgID = makeMessageID(for: packet)
+            collectionsQueue.async(flags: .barrier) { [weak self] in
+                self?.ingressByMessageID[msgID] = (.peripheral(peripheralUUID), Date())
+            }
+            handleReceivedPacket(packet, from: senderID)
+        } else {
+            let msgID = makeMessageID(for: packet)
+            collectionsQueue.async(flags: .barrier) { [weak self] in
+                self?.ingressByMessageID[msgID] = (.peripheral(peripheralUUID), Date())
+            }
+            handleReceivedPacket(packet, from: senderID)
+        }
+    }
+    
+    func peripheral(_ peripheral: CBPeripheral, didWriteValueFor characteristic: CBCharacteristic, error: Error?) {
+        if let error = error {
+            SecureLogger.error("â‌Œ Write failed to \(peripheral.name ?? peripheral.identifier.uuidString): \(error.localizedDescription)", category: .session)
+            // Don't retry - just log the error
+        } else {
+            SecureLogger.debug("âœ… Write confirmed to \(peripheral.name ?? peripheral.identifier.uuidString)", category: .session)
+        }
+    }
+    
+    func peripheralIsReady(toSendWriteWithoutResponse peripheral: CBPeripheral) {
+        // Resume queued writes for this peripheral
+        drainPendingWrites(for: peripheral)
+    }
+    
+    func peripheral(_ peripheral: CBPeripheral, didModifyServices invalidatedServices: [CBService]) {
+        SecureLogger.warning("âڑ ï¸ڈ Services modified for \(peripheral.name ?? peripheral.identifier.uuidString)", category: .session)
+        
+        // Always try to rediscover services instead of disconnecting.
+        // Some older BLE stacks (e.g. Galaxy S7) temporarily remove and re-add services,
+        // which would cause unnecessary disconnect/reconnect cycles.
+        SecureLogger.info("ًں”„ Re-discovering services for \(peripheral.name ?? peripheral.identifier.uuidString)", category: .session)
+        peripheral.discoverServices([BLEService.serviceUUID, BLEService.bitchatServiceUUID])
+    }
+    
+    func peripheral(_ peripheral: CBPeripheral, didUpdateNotificationStateFor characteristic: CBCharacteristic, error: Error?) {
+        if let error = error {
+            SecureLogger.error("â‌Œ Error updating notification state: \(error.localizedDescription)", category: .session)
+        } else {
+            SecureLogger.debug("ًں”” Notification state updated for \(peripheral.name ?? peripheral.identifier.uuidString): \(characteristic.isNotifying ? "ON" : "OFF")", category: .session)
+            // If notifications are now on, send an announce to ensure this peer knows about us
+            if characteristic.isNotifying {
+                // Sending announce after subscription
+                self.sendAnnounce(forceSend: true)
+                // Try flushing any spooled directed packets now that we have a link
+                self.flushDirectedSpool()
+                // Rebroadcast a couple of recent announces to seed the new link
+                self.rebroadcastRecentAnnounces()
+            }
+        }
+    }
+}
+
+// MARK: - CBPeripheralManagerDelegate
+
+extension BLEService: CBPeripheralManagerDelegate {
+    func peripheralManagerDidUpdateState(_ peripheral: CBPeripheralManager) {
+        SecureLogger.debug("ًں“، Peripheral manager state: \(peripheral.state.rawValue)", category: .session)
+        
+        if peripheral.state == .poweredOn {
+            // Remove all services first to ensure clean state
+            peripheral.removeAllServices()
+            
+            // Create characteristic
+            characteristic = CBMutableCharacteristic(
+                type: BLEService.characteristicUUID,
+                properties: [.notify, .write, .writeWithoutResponse, .read],
+                value: nil,
+                permissions: [.readable, .writeable]
+            )
+            
+            // Create service
+            let service = CBMutableService(type: BLEService.serviceUUID, primary: true)
+            service.characteristics = [characteristic!]
+            
+            // Add service (advertising will start in didAdd delegate)
+            SecureLogger.info("ًں”§ Adding BLE service: \(BLEService.serviceUUID.uuidString)", category: .session)
+            peripheral.add(service)
+        }
+    }
+    
+    #if os(iOS)
+    func peripheralManager(_ peripheral: CBPeripheralManager, willRestoreState dict: [String : Any]) {
+        let restoredServices = (dict[CBPeripheralManagerRestoredStateServicesKey] as? [CBMutableService]) ?? []
+        let restoredAdvertisement = (dict[CBPeripheralManagerRestoredStateAdvertisementDataKey] as? [String: Any]) ?? [:]
+
+        SecureLogger.info(
+            "â™»ï¸ڈ Peripheral restore: services=\(restoredServices.count) advertisingDataKeys=\(Array(restoredAdvertisement.keys))",
+            category: .session
+        )
+
+        // Attempt to recover characteristic from restored services
+        if characteristic == nil {
+            if let service = restoredServices.first(where: { $0.uuid == BLEService.serviceUUID || $0.uuid == BLEService.bitchatServiceUUID }),
+               let restoredCharacteristic = service.characteristics?.first(where: { $0.uuid == BLEService.characteristicUUID }) as? CBMutableCharacteristic {
+                characteristic = restoredCharacteristic
+            }
+        }
+
+        captureBluetoothStatus(context: "peripheral-restore")
+
+        if peripheral.state == .poweredOn && !peripheral.isAdvertising {
+            peripheral.startAdvertising(buildAdvertisementData())
+        }
+    }
+    #endif
+    
+    func peripheralManager(_ peripheral: CBPeripheralManager, didAdd service: CBService, error: Error?) {
+        if let error = error {

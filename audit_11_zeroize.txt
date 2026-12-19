@@ -1,0 +1,242 @@
+﻿
+  bitchat\Noise\NoiseProtocol.swift:151:    
+  bitchat\Noise\NoiseProtocol.swift:152:    deinit {
+> bitchat\Noise\NoiseProtocol.swift:153:        clearSensitiveData()
+  bitchat\Noise\NoiseProtocol.swift:154:    }
+  bitchat\Noise\NoiseProtocol.swift:155:    
+  bitchat\Noise\NoiseProtocol.swift:160:    
+  bitchat\Noise\NoiseProtocol.swift:161:    func hasKey() -> Bool {
+> bitchat\Noise\NoiseProtocol.swift:162:        return key != nil
+  bitchat\Noise\NoiseProtocol.swift:163:    }
+  bitchat\Noise\NoiseProtocol.swift:164:    
+  bitchat\Noise\NoiseProtocol.swift:188:            
+  bitchat\Noise\NoiseProtocol.swift:189:            if shift >= Self.REPLAY_WINDOW_SIZE {
+> bitchat\Noise\NoiseProtocol.swift:190:                // Clear entire window - shift is too large
+  bitchat\Noise\NoiseProtocol.swift:191:                replayWindow = Array(repeating: 0, count: 
+Self.REPLAY_WINDOW_BYTES)
+  bitchat\Noise\NoiseProtocol.swift:192:            } else {
+  bitchat\Noise\NoiseProtocol.swift:363:    }
+  bitchat\Noise\NoiseProtocol.swift:364:    
+> bitchat\Noise\NoiseProtocol.swift:365:    /// Securely clear sensitive cryptographic data from memory
+> bitchat\Noise\NoiseProtocol.swift:366:    func clearSensitiveData() {
+> bitchat\Noise\NoiseProtocol.swift:367:        // Clear the symmetric key
+> bitchat\Noise\NoiseProtocol.swift:368:        key = nil
+  bitchat\Noise\NoiseProtocol.swift:369:        
+  bitchat\Noise\NoiseProtocol.swift:370:        // Reset nonce
+  bitchat\Noise\NoiseProtocol.swift:372:        highestReceivedNonce = 0
+  bitchat\Noise\NoiseProtocol.swift:373:        
+> bitchat\Noise\NoiseProtocol.swift:374:        // Clear replay window
+  bitchat\Noise\NoiseProtocol.swift:375:        for i in 0..<replayWindow.count {
+  bitchat\Noise\NoiseProtocol.swift:376:            replayWindow[i] = 0
+  bitchat\Noise\NoiseProtocol.swift:516:        pattern: NoisePattern,
+  bitchat\Noise\NoiseProtocol.swift:517:        keychain: KeychainManagerProtocol,
+> bitchat\Noise\NoiseProtocol.swift:518:        localStaticKey: Curve25519.KeyAgreement.PrivateKey? = nil,
+> bitchat\Noise\NoiseProtocol.swift:519:        remoteStaticKey: Curve25519.KeyAgreement.PublicKey? = nil,
+  bitchat\Noise\NoiseProtocol.swift:520:        prologue: Data = Data(),
+> bitchat\Noise\NoiseProtocol.swift:521:        predeterminedEphemeralKey: Curve25519.KeyAgreement.PrivateKey? = nil
+  bitchat\Noise\NoiseProtocol.swift:522:    ) {
+  bitchat\Noise\NoiseProtocol.swift:523:        self.role = role
+  bitchat\Noise\NoiseProtocol.swift:575:                if let predetermined = predeterminedEphemeralKey {
+  bitchat\Noise\NoiseProtocol.swift:576:                    localEphemeralPrivate = predetermined
+> bitchat\Noise\NoiseProtocol.swift:577:                    predeterminedEphemeralKey = nil
+  bitchat\Noise\NoiseProtocol.swift:578:                } else {
+  bitchat\Noise\NoiseProtocol.swift:579:                    localEphemeralPrivate = 
+Curve25519.KeyAgreement.PrivateKey()
+  bitchat\Noise\NoiseProtocol.swift:600:                var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:601:                symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:602:                // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:603:                keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:604:                
+  bitchat\Noise\NoiseProtocol.swift:605:            case .es:
+  bitchat\Noise\NoiseProtocol.swift:613:                    var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:614:                    symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:615:                    // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:616:                    keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:617:                } else {
+  bitchat\Noise\NoiseProtocol.swift:618:                    guard let localStatic = localStaticPrivate,
+  bitchat\Noise\NoiseProtocol.swift:623:                    var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:624:                    symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:625:                    // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:626:                    keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:627:                }
+  bitchat\Noise\NoiseProtocol.swift:628:                
+  bitchat\Noise\NoiseProtocol.swift:637:                    var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:638:                    symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:639:                    // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:640:                    keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:641:                } else {
+  bitchat\Noise\NoiseProtocol.swift:642:                    guard let localEphemeral = localEphemeralPrivate,
+  bitchat\Noise\NoiseProtocol.swift:647:                    var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:648:                    symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:649:                    // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:650:                    keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:651:                }
+  bitchat\Noise\NoiseProtocol.swift:652:                
+  bitchat\Noise\NoiseProtocol.swift:660:                var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:661:                symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:662:                // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:663:                keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:664:            }
+  bitchat\Noise\NoiseProtocol.swift:665:        }
+  bitchat\Noise\NoiseProtocol.swift:739:            var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:740:            symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:741:            // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:742:            keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:743:
+  bitchat\Noise\NoiseProtocol.swift:744:        case .es:
+  bitchat\Noise\NoiseProtocol.swift:751:                var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:752:                symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:753:                // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:754:                keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:755:            } else {
+  bitchat\Noise\NoiseProtocol.swift:756:                guard let localStatic = localStaticPrivate,
+  bitchat\Noise\NoiseProtocol.swift:761:                var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:762:                symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:763:                // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:764:                keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:765:            }
+  bitchat\Noise\NoiseProtocol.swift:766:            
+  bitchat\Noise\NoiseProtocol.swift:774:                var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:775:                symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:776:                // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:777:                keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:778:            } else {
+  bitchat\Noise\NoiseProtocol.swift:779:                guard let localEphemeral = localEphemeralPrivate,
+  bitchat\Noise\NoiseProtocol.swift:784:                var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:785:                symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:786:                // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:787:                keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:788:            }
+  bitchat\Noise\NoiseProtocol.swift:789:            
+  bitchat\Noise\NoiseProtocol.swift:796:            var sharedData = shared.withUnsafeBytes { Data($0) }
+  bitchat\Noise\NoiseProtocol.swift:797:            symmetricState.mixKey(sharedData)
+> bitchat\Noise\NoiseProtocol.swift:798:            // Clear sensitive shared secret
+> bitchat\Noise\NoiseProtocol.swift:799:            keychain.secureClear(&sharedData)
+  bitchat\Noise\NoiseProtocol.swift:800:
+  bitchat\Noise\NoiseProtocol.swift:801:        case .e, .s:
+  bitchat\Noise\NoiseRateLimiter.swift:87:    func resetAll() {
+  bitchat\Noise\NoiseRateLimiter.swift:88:        queue.async(flags: .barrier) {
+> bitchat\Noise\NoiseRateLimiter.swift:89:            self.handshakeTimestamps.removeAll()
+> bitchat\Noise\NoiseRateLimiter.swift:90:            self.messageTimestamps.removeAll()
+> bitchat\Noise\NoiseRateLimiter.swift:91:            self.globalHandshakeTimestamps.removeAll()
+> bitchat\Noise\NoiseRateLimiter.swift:92:            self.globalMessageTimestamps.removeAll()
+  bitchat\Noise\NoiseRateLimiter.swift:93:        }
+  bitchat\Noise\NoiseRateLimiter.swift:94:    }
+  bitchat\Noise\NoiseSession.swift:36:        keychain: KeychainManagerProtocol,
+  bitchat\Noise\NoiseSession.swift:37:        localStaticKey: Curve25519.KeyAgreement.PrivateKey,
+> bitchat\Noise\NoiseSession.swift:38:        remoteStaticKey: Curve25519.KeyAgreement.PublicKey? = nil
+  bitchat\Noise\NoiseSession.swift:39:    ) {
+  bitchat\Noise\NoiseSession.swift:40:        self.peerID = peerID
+  bitchat\Noise\NoiseSession.swift:115:                
+  bitchat\Noise\NoiseSession.swift:116:                state = .established
+> bitchat\Noise\NoiseSession.swift:117:                handshakeState = nil // Clear handshake state
+  bitchat\Noise\NoiseSession.swift:118:                
+  bitchat\Noise\NoiseSession.swift:119:                SecureLogger.debug("NoiseSession[\(peerID)]: Handshake complete 
+(no response needed), transitioning to established")
+  bitchat\Noise\NoiseSession.swift:141:                    
+  bitchat\Noise\NoiseSession.swift:142:                    state = .established
+> bitchat\Noise\NoiseSession.swift:143:                    handshakeState = nil // Clear handshake state
+  bitchat\Noise\NoiseSession.swift:144:                    
+  bitchat\Noise\NoiseSession.swift:145:                    SecureLogger.debug("NoiseSession[\(peerID)]: Handshake 
+complete after writing response, transitioning to established")
+  bitchat\Noise\NoiseSession.swift:197:    }
+  bitchat\Noise\NoiseSession.swift:198:    
+> bitchat\Noise\NoiseSession.swift:199:    func reset() {
+  bitchat\Noise\NoiseSession.swift:200:        sessionQueue.sync(flags: .barrier) {
+  bitchat\Noise\NoiseSession.swift:201:            let wasEstablished = state == .established
+  bitchat\Noise\NoiseSession.swift:202:            state = .uninitialized
+> bitchat\Noise\NoiseSession.swift:203:            handshakeState = nil
+  bitchat\Noise\NoiseSession.swift:204:            
+> bitchat\Noise\NoiseSession.swift:205:            // Clear sensitive cipher states
+> bitchat\Noise\NoiseSession.swift:206:            sendCipher?.clearSensitiveData()
+> bitchat\Noise\NoiseSession.swift:207:            receiveCipher?.clearSensitiveData()
+> bitchat\Noise\NoiseSession.swift:208:            sendCipher = nil
+> bitchat\Noise\NoiseSession.swift:209:            receiveCipher = nil
+  bitchat\Noise\NoiseSession.swift:210:            
+> bitchat\Noise\NoiseSession.swift:211:            // Clear sent handshake messages
+  bitchat\Noise\NoiseSession.swift:212:            for i in 0..<sentHandshakeMessages.count {
+  bitchat\Noise\NoiseSession.swift:213:                var message = sentHandshakeMessages[i]
+> bitchat\Noise\NoiseSession.swift:214:                keychain.secureClear(&message)
+  bitchat\Noise\NoiseSession.swift:215:            }
+> bitchat\Noise\NoiseSession.swift:216:            sentHandshakeMessages.removeAll()
+  bitchat\Noise\NoiseSession.swift:217:            
+> bitchat\Noise\NoiseSession.swift:218:            // Clear handshake hash
+  bitchat\Noise\NoiseSession.swift:219:            if var hash = handshakeHash {
+> bitchat\Noise\NoiseSession.swift:220:                keychain.secureClear(&hash)
+  bitchat\Noise\NoiseSession.swift:221:            }
+> bitchat\Noise\NoiseSession.swift:222:            handshakeHash = nil
+  bitchat\Noise\NoiseSession.swift:223:            
+  bitchat\Noise\NoiseSession.swift:224:            if wasEstablished {
+  bitchat\Noise\NoiseSessionManager.swift:37:        managerQueue.sync(flags: .barrier) {
+  bitchat\Noise\NoiseSessionManager.swift:38:            if let session = sessions.removeValue(forKey: peerID) {
+> bitchat\Noise\NoiseSessionManager.swift:39:                session.reset() // Clear sensitive data before removing
+  bitchat\Noise\NoiseSessionManager.swift:40:            }
+  bitchat\Noise\NoiseSessionManager.swift:41:        }
+  bitchat\Noise\NoiseSessionManager.swift:42:    }
+  bitchat\Noise\NoiseSessionManager.swift:43:
+> bitchat\Noise\NoiseSessionManager.swift:44:    func removeAllSessions() {
+  bitchat\Noise\NoiseSessionManager.swift:45:        managerQueue.sync(flags: .barrier) {
+  bitchat\Noise\NoiseSessionManager.swift:46:            for (_, session) in sessions {
+> bitchat\Noise\NoiseSessionManager.swift:47:                session.reset()
+  bitchat\Noise\NoiseSessionManager.swift:48:            }
+> bitchat\Noise\NoiseSessionManager.swift:49:            sessions.removeAll()
+  bitchat\Noise\NoiseSessionManager.swift:50:        }
+  bitchat\Noise\NoiseSessionManager.swift:51:    }
+  bitchat\Noise\NoiseSessionManager.swift:91:        return try managerQueue.sync(flags: .barrier) {
+  bitchat\Noise\NoiseSessionManager.swift:92:            var shouldCreateNew = false
+> bitchat\Noise\NoiseSessionManager.swift:93:            var existingSession: NoiseSession? = nil
+  bitchat\Noise\NoiseSessionManager.swift:94:            
+  bitchat\Noise\NoiseSessionManager.swift:95:            if let existing = sessions[peerID] {
+> bitchat\Noise\NoiseSessionManager.swift:96:                // If we have an established session, the peer must have 
+cleared their session
+  bitchat\Noise\NoiseSessionManager.swift:97:                // for a good reason (e.g., decryption failure, restart, 
+etc.)
+  bitchat\Noise\NoiseSessionManager.swift:98:                // We should accept the new handshake to re-establish 
+encryption
+  bitchat\Noise\NoiseSessionManager.swift:99:                if existing.isEstablished() {
+> bitchat\Noise\NoiseSessionManager.swift:100:                    SecureLogger.info("Accepting handshake from 
+\(peerID) despite existing session - peer likely cleared their session", category: .session)
+  bitchat\Noise\NoiseSessionManager.swift:101:                    _ = sessions.removeValue(forKey: peerID)
+  bitchat\Noise\NoiseSessionManager.swift:102:                    shouldCreateNew = true
+  bitchat\Services\NoiseEncryptionService.swift:72:/// ## Error Handling
+  bitchat\Services\NoiseEncryptionService.swift:73:/// - Graceful fallback for encryption failures
+> bitchat\Services\NoiseEncryptionService.swift:74:/// - Clear error messages for debugging
+  bitchat\Services\NoiseEncryptionService.swift:75:/// - Automatic retry with exponential backoff
+  bitchat\Services\NoiseEncryptionService.swift:76:/// - User notification for critical failures
+  bitchat\Services\NoiseEncryptionService.swift:370:    }
+  bitchat\Services\NoiseEncryptionService.swift:371:    
+> bitchat\Services\NoiseEncryptionService.swift:372:    /// Clear persistent identity (for panic mode)
+> bitchat\Services\NoiseEncryptionService.swift:373:    func clearPersistentIdentity() {
+> bitchat\Services\NoiseEncryptionService.swift:374:        // Clear from keychain
+  bitchat\Services\NoiseEncryptionService.swift:375:        let deletedStatic = keychain.deleteIdentityKey(forKey: 
+"noiseStaticKey")
+  bitchat\Services\NoiseEncryptionService.swift:376:        let deletedSigning = keychain.deleteIdentityKey(forKey: 
+"ed25519SigningKey")
+  bitchat\Services\NoiseEncryptionService.swift:377:        SecureLogger.logKeyOperation(.delete, keyType: "identity 
+keys", success: deletedStatic && deletedSigning)
+> bitchat\Services\NoiseEncryptionService.swift:378:        SecureLogger.warning("Panic mode activated - identity 
+cleared", category: .security)
+  bitchat\Services\NoiseEncryptionService.swift:379:        // Stop rekey timer
+  bitchat\Services\NoiseEncryptionService.swift:380:        stopRekeyTimer()
+  bitchat\Services\NoiseEncryptionService.swift:557:    /// Check if we have a session (established or handshaking) 
+with a peer
+  bitchat\Services\NoiseEncryptionService.swift:558:    func hasSession(with peerID: PeerID) -> Bool {
+> bitchat\Services\NoiseEncryptionService.swift:559:        return sessionManager.getSession(for: peerID) != nil
+  bitchat\Services\NoiseEncryptionService.swift:560:    }
+  bitchat\Services\NoiseEncryptionService.swift:561:    
+  bitchat\Services\NoiseEncryptionService.swift:613:    }
+  bitchat\Services\NoiseEncryptionService.swift:614:
+> bitchat\Services\NoiseEncryptionService.swift:615:    func clearEphemeralStateForPanic() {
+> bitchat\Services\NoiseEncryptionService.swift:616:        sessionManager.removeAllSessions()
+  bitchat\Services\NoiseEncryptionService.swift:617:        serviceQueue.sync(flags: .barrier) {
+> bitchat\Services\NoiseEncryptionService.swift:618:            peerFingerprints.removeAll()
+> bitchat\Services\NoiseEncryptionService.swift:619:            fingerprintToPeerID.removeAll()
+  bitchat\Services\NoiseEncryptionService.swift:620:        }
+  bitchat\Services\NoiseEncryptionService.swift:621:        rateLimiter.resetAll()
+  bitchat\Services\NoiseEncryptionService.swift:663:    private func stopRekeyTimer() {
+  bitchat\Services\NoiseEncryptionService.swift:664:        rekeyTimer?.invalidate()
+> bitchat\Services\NoiseEncryptionService.swift:665:        rekeyTimer = nil
+  bitchat\Services\NoiseEncryptionService.swift:666:    }
+  bitchat\Services\NoiseEncryptionService.swift:667:    
+
+

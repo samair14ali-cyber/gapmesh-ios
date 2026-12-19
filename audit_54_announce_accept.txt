@@ -1,0 +1,60 @@
+﻿        }
+
+        // Track if this is a new or reconnected peer
+        var isNewPeer = false
+        var isReconnectedPeer = false
+        let directLinkState = linkState(for: peerID)
+        
+        collectionsQueue.sync(flags: .barrier) {
+            // Check if we have an actual BLE connection to this peer
+            let hasPeripheralConnection = directLinkState.hasPeripheral
+            
+            // Check if this peer is subscribed to us as a central
+            // Note: We can't identify which specific central is which peer without additional mapping
+            let hasCentralSubscription = directLinkState.hasCentral
+            
+            // Direct announces arrive with full TTL (no prior hop)
+            let isDirectAnnounce = (packet.ttl == messageTTL)
+            
+            // Check if we already have this peer (might be reconnecting)
+            let existingPeer = peers[peerID]
+            let wasDisconnected = existingPeer?.isConnected == false
+            
+            // Set flags for use outside the sync block
+            isNewPeer = (existingPeer == nil)
+            isReconnectedPeer = wasDisconnected
+            
+            // Use precomputed verification result
+            let verified = verifiedAnnounce
+
+            // Require verified announce when legacy mode is off
+            if !verified {
+                if UserDefaults.standard.isLegacyCompatibilityEnabled {
+                    #if DEBUG
+                    SecureLogger.debug("ط¸â€¹ط¹ط›أ¢â‚¬â€Œأ¢â‚¬إ“ Legacy mode: accepting unverified announce from \(peerID.id.prefix(8))ط£آ¢أ¢â€ڑآ¬ط¢آ¦", category: .security)
+                    #endif
+                } else {
+                    SecureLogger.warning("ط£آ¢أ¢â‚¬إ’ط¥â€™ Ignoring unverified announce from \(peerID.id.prefix(8))ط£آ¢أ¢â€ڑآ¬ط¢آ¦", category: .security)
+                    return
+                }
+            }
+
+            // Update or create peer info
+            if let existing = existingPeer, existing.isConnected {
+                // Update lastSeen and identity info
+                peers[peerID] = PeerInfo(
+                    peerID: existing.peerID,
+                    nickname: announcement.nickname,
+                    isConnected: isDirectAnnounce || hasPeripheralConnection || hasCentralSubscription,
+                    noisePublicKey: announcement.noisePublicKey,
+                    signingPublicKey: announcement.signingPublicKey,
+                    isVerifiedNickname: verified,
+                    lastSeen: Date()
+                )
+            } else {
+                // New peer or reconnecting peer
+                peers[peerID] = PeerInfo(
+                    peerID: peerID,
+                    nickname: announcement.nickname,
+                    isConnected: isDirectAnnounce || hasPeripheralConnection || hasCentralSubscription,
+                    noisePublicKey: announcement.noisePublicKey,

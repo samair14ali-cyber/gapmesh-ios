@@ -1,0 +1,46 @@
+﻿        var senderNickname: String = ""
+        // Snapshot peers to avoid concurrent mutation while iterating during nickname collision checks.
+        let peersSnapshot = collectionsQueue.sync { peers }
+
+        // If the packet is from ourselves (e.g., recovered via sync TTL==0), accept immediately
+        if peerID == myPeerID {
+            accepted = true
+            senderNickname = myNickname
+        }
+        else if let info = peersSnapshot[peerID], (info.isVerifiedNickname || UserDefaults.standard.isLegacyCompatibilityEnabled) {
+            // SECURITY PATCH C3: Re-verify signature for known/verified peers
+            guard let signingKey = info.signingPublicKey else {
+                SecureLogger.warning("No signing key for verified peer", category: .security)
+                return
+            }
+            guard let sig = packet.signature, let data = packet.toBinaryDataForSigning() else {
+                SecureLogger.warning("Unsigned public message from verified peer", category: .security)
+                return
+            }
+            var sigOk = noiseService.verifySignature(sig, for: data, publicKey: signingKey)
+            if !sigOk, let legacyData = packet.toBinaryDataForSigning(legacyFormat: true) {
+                sigOk = noiseService.verifySignature(sig, for: legacyData, publicKey: signingKey)
+            }
+            guard sigOk else {
+                SecureLogger.warning("Invalid signature from verified peer", category: .security)
+                return
+            }
+            // Known peer path (verified, or unverified in legacy mode)
+            accepted = true
+            senderNickname = info.nickname
+            // Handle nickname collisions
+            let hasCollision = peersSnapshot.values.contains { $0.isConnected && $0.nickname == info.nickname && $0.peerID != peerID } || (myNickname == info.nickname)
+            if hasCollision {
+                senderNickname += "#" + String(peerID.id.prefix(4))
+            }
+        } else {
+            // Fallback: verify signature using persisted signing key for this peerID's fingerprint prefix
+            if let signature = packet.signature, let packetData = packet.toBinaryDataForSigning() {
+                // Find candidate identities by peerID prefix (16 hex)
+                let candidates = identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+                for candidate in candidates {
+                    if let signingKey = candidate.signingPublicKey {
+                        var verified = noiseService.verifySignature(signature, for: packetData, publicKey: signingKey)
+                        if !verified, let legacyData = packet.toBinaryDataForSigning(legacyFormat: true) {
+                            verified = noiseService.verifySignature(signature, for: legacyData, publicKey: signingKey)
+

@@ -1,0 +1,110 @@
+﻿                if !noiseService.hasSession(with: peerID) {
+                    initiateNoiseHandshake(with: peerID)
+                }
+            }
+        }
+    }
+    
+    private func handleNoiseEncrypted(_ packet: BitchatPacket, from peerID: PeerID) {
+        SecureLogger.debug("ًں”گ handleNoiseEncrypted called for packet from \(peerID)")
+        
+        guard let recipientID = PeerID(hexData: packet.recipientID) else {
+            SecureLogger.warning("âڑ ï¸ڈ Encrypted message has no recipient ID", category: .session)
+            return
+        }
+        
+        if recipientID != myPeerID {
+            SecureLogger.debug("ًں”گ Encrypted message not for me (for \(recipientID), I am \(myPeerID))", category: .session)
+            return
+        }
+        
+        // Update lastSeen for the peer we received from (important for private messages)
+        updatePeerLastSeen(peerID)
+        
+        do {
+            let decrypted = try noiseService.decrypt(packet.payload, from: peerID)
+            guard decrypted.count > 0 else { return }
+            
+            // First byte indicates the payload type
+            let payloadType = decrypted[0]
+            let payloadData = decrypted.dropFirst()
+            
+            switch NoisePayloadType(rawValue: payloadType) {
+            case .privateMessage:
+                let ts = Date(timeIntervalSince1970: Double(packet.timestamp) / 1000)
+                notifyUI { [weak self] in
+                    self?.delegate?.didReceiveNoisePayload(from: peerID, type: .privateMessage, payload: Data(payloadData), timestamp: ts)
+                }
+            case .delivered:
+                let ts = Date(timeIntervalSince1970: Double(packet.timestamp) / 1000)
+                notifyUI { [weak self] in
+                    self?.delegate?.didReceiveNoisePayload(from: peerID, type: .delivered, payload: Data(payloadData), timestamp: ts)
+                }
+            case .readReceipt:
+                let ts = Date(timeIntervalSince1970: Double(packet.timestamp) / 1000)
+                notifyUI { [weak self] in
+                    self?.delegate?.didReceiveNoisePayload(from: peerID, type: .readReceipt, payload: Data(payloadData), timestamp: ts)
+                }
+            case .verifyChallenge:
+                let ts = Date(timeIntervalSince1970: Double(packet.timestamp) / 1000)
+                notifyUI { [weak self] in
+                    self?.delegate?.didReceiveNoisePayload(from: peerID, type: .verifyChallenge, payload: Data(payloadData), timestamp: ts)
+                }
+            case .verifyResponse:
+                let ts = Date(timeIntervalSince1970: Double(packet.timestamp) / 1000)
+                notifyUI { [weak self] in
+                    self?.delegate?.didReceiveNoisePayload(from: peerID, type: .verifyResponse, payload: Data(payloadData), timestamp: ts)
+                }
+            case .fileTransfer:
+                SecureLogger.debug("ًں“پ Received encrypted file transfer from \(peerID), payload size: \(payloadData.count) bytes")
+                let ts = Date(timeIntervalSince1970: Double(packet.timestamp) / 1000)
+                notifyUI { [weak self] in
+                    self?.delegate?.didReceiveNoisePayload(from: peerID, type: .fileTransfer, payload: Data(payloadData), timestamp: ts)
+                }
+            case .none:
+                SecureLogger.warning("âڑ ï¸ڈ Unknown noise payload type: \(payloadType)")
+            }
+        } catch NoiseEncryptionError.sessionNotEstablished {
+            // We received an encrypted message before establishing a session with this peer.
+            // Trigger a handshake so future messages can be decrypted.
+            SecureLogger.debug("ًں”‘ Encrypted message from \(peerID) without session; initiating handshake")
+            if !noiseService.hasSession(with: peerID) {
+                initiateNoiseHandshake(with: peerID)
+            }
+        } catch {
+            // Decryption failed - clear the corrupted session and re-initiate handshake
+            // This handles cases where session state got out of sync (nonce mismatch, etc.)
+            SecureLogger.error("â‌Œ Failed to decrypt message from \(peerID): \(error) - clearing session and re-initiating handshake")
+            noiseService.removeSession(for: peerID)
+            initiateNoiseHandshake(with: peerID)
+        }
+    }
+
+    // MARK: Helper Functions
+    
+    private func sendPendingNoisePayloadsAfterHandshake(for peerID: PeerID) {
+        let payloads = collectionsQueue.sync(flags: .barrier) { () -> [Data] in
+            let list = pendingNoisePayloadsAfterHandshake[peerID] ?? []
+            pendingNoisePayloadsAfterHandshake.removeValue(forKey: peerID)
+            return list
+        }
+        guard !payloads.isEmpty else { return }
+        SecureLogger.debug("ًں“¤ Sending \(payloads.count) pending noise payloads to \(peerID) after handshake", category: .session)
+        for payload in payloads {
+            do {
+                let encrypted = try noiseService.encrypt(payload, for: peerID)
+                let packet = BitchatPacket(
+                    type: MessageType.noiseEncrypted.rawValue,
+                    senderID: myPeerIDData,
+                    recipientID: Data(hexString: peerID.id),
+                    timestamp: UInt64(Date().timeIntervalSince1970 * 1000),
+                    payload: encrypted,
+                    signature: nil,
+                    ttl: messageTTL
+                )
+                broadcastPacket(packet)
+            } catch {
+                SecureLogger.error("â‌Œ Failed to send pending noise payload to \(peerID): \(error)")
+            }
+        }
+    }

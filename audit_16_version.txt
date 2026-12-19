@@ -1,0 +1,46 @@
+﻿
+GapMesh.xcodeproj\project.pbxproj:560:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).tests";
+GapMesh.xcodeproj\project.pbxproj:561:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = chat.gap.kevahazaditests;
+GapMesh.xcodeproj\project.pbxproj:562:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = chat.gap.kevahazadi.tests;
+GapMesh.xcodeproj\project.pbxproj:588:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).tests";
+GapMesh.xcodeproj\project.pbxproj:589:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = chat.gap.kevahazaditests;
+GapMesh.xcodeproj\project.pbxproj:590:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = chat.gap.kevahazadi.tests;
+GapMesh.xcodeproj\project.pbxproj:618:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).tests";
+GapMesh.xcodeproj\project.pbxproj:619:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = chat.gap.kevahazadi.tests;
+GapMesh.xcodeproj\project.pbxproj:638:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:648:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:649:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).ShareExtension";
+GapMesh.xcodeproj\project.pbxproj:650:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = 
+chat.gap.kevahazadi.ShareExtension;
+GapMesh.xcodeproj\project.pbxproj:672:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:686:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:687:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+GapMesh.xcodeproj\project.pbxproj:688:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = chat.gap.kevahazadi;
+GapMesh.xcodeproj\project.pbxproj:719:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).tests";
+GapMesh.xcodeproj\project.pbxproj:720:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = chat.gap.kevahazadi.tests;
+GapMesh.xcodeproj\project.pbxproj:740:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:754:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:755:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+GapMesh.xcodeproj\project.pbxproj:756:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = chat.gap.kevahazadi;
+GapMesh.xcodeproj\project.pbxproj:780:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:801:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:802:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+GapMesh.xcodeproj\project.pbxproj:848:				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+GapMesh.xcodeproj\project.pbxproj:887:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:908:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:909:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+GapMesh.xcodeproj\project.pbxproj:910:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = chat.gap.kevahazadi;
+GapMesh.xcodeproj\project.pbxproj:956:				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+GapMesh.xcodeproj\project.pbxproj:1000:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:1010:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:1011:				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).ShareExtension";
+GapMesh.xcodeproj\project.pbxproj:1012:				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = 
+chat.gap.kevahazadi.ShareExtension;
+GapMesh.xcodeproj\project.pbxproj:1030:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:1048:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:1049:				PRODUCT_BUNDLE_IDENTIFIER = "chat.gap.kevahazadi.Gap-Mesh";
+GapMesh.xcodeproj\project.pbxproj:1070:				CURRENT_PROJECT_VERSION = 1;
+GapMesh.xcodeproj\project.pbxproj:1084:				MARKETING_VERSION = 1.34;
+GapMesh.xcodeproj\project.pbxproj:1085:				PRODUCT_BUNDLE_IDENTIFIER = "chat.gap.kevahazadi.Gap-Mesh";
+
+

@@ -1,0 +1,20 @@
+﻿
+> bitchat\Services\BLE\BLEService.swift:1152:                // SECURITY PATCH C2: reject unknown TTL=0
+  bitchat\Services\BLE\BLEService.swift:1153:                let _ttl0Candidates = 
+identityManager.getCryptoIdentitiesByPeerIDPrefix(peerID)
+  bitchat\Services\BLE\BLEService.swift:1154:                if _ttl0Candidates.isEmpty {
+  bitchat\Services\BLE\BLEService.swift:1155:                    SecureLogger.warning("TTL=0 from unknown peer 
+rejected", category: .security)
+> bitchat\Services\BLE\BLEService.swift:3506:            SecureLogger.warning("âڑï¸ڈ Announce sender mismatch: derived 
+\(derivedFromKey.id.prefix(8))â€¦ vs packet \(peerID.id.prefix(8))â€¦", category: .security)
+  bitchat\Services\BLE\BLEService.swift:3507:            return
+  bitchat\Services\BLE\BLEService.swift:3508:
+  bitchat\Services\BLE\BLEService.swift:3509:        }
+> bitchat\Services\BLE\BLEService.swift:3730:            // SECURITY PATCH C3: Re-verify signature for known/verified 
+peers
+  bitchat\Services\BLE\BLEService.swift:3731:            guard let signingKey = info.signingPublicKey else {
+  bitchat\Services\BLE\BLEService.swift:3732:                SecureLogger.warning("No signing key for verified peer", 
+category: .security)
+  bitchat\Services\BLE\BLEService.swift:3733:                return
+
+

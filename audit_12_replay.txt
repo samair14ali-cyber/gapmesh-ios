@@ -1,0 +1,321 @@
+﻿
+  bitchat\Noise\NoiseProtocol.swift:19:/// - Mutual authentication between peers
+  bitchat\Noise\NoiseProtocol.swift:20:/// - Forward secrecy for all messages
+> bitchat\Noise\NoiseProtocol.swift:21:/// - Protection against replay attacks
+  bitchat\Noise\NoiseProtocol.swift:22:/// - Minimal round trips for connection establishment
+  bitchat\Noise\NoiseProtocol.swift:23:///
+  bitchat\Noise\NoiseProtocol.swift:46:///
+  bitchat\Noise\NoiseProtocol.swift:47:/// ## Key Components
+> bitchat\Noise\NoiseProtocol.swift:48:/// - **NoiseCipherState**: Manages symmetric encryption with nonce tracking
+  bitchat\Noise\NoiseProtocol.swift:49:/// - **NoiseSymmetricState**: Handles key derivation and handshake hashing
+  bitchat\Noise\NoiseProtocol.swift:50:/// - **NoiseHandshakeState**: Orchestrates the complete handshake process
+  bitchat\Noise\NoiseProtocol.swift:51:///
+> bitchat\Noise\NoiseProtocol.swift:52:/// ## Replay Protection
+> bitchat\Noise\NoiseProtocol.swift:53:/// Implements sliding window replay protection to prevent message replay 
+attacks:
+> bitchat\Noise\NoiseProtocol.swift:54:/// - Tracks nonces within a 1024-message window
+> bitchat\Noise\NoiseProtocol.swift:55:/// - Rejects duplicate or too-old nonces
+  bitchat\Noise\NoiseProtocol.swift:56:/// - Handles out-of-order message delivery
+  bitchat\Noise\NoiseProtocol.swift:57:///
+  bitchat\Noise\NoiseProtocol.swift:71:/// - Keys should be stored securely (e.g., in Keychain)
+  bitchat\Noise\NoiseProtocol.swift:72:/// - Handshake state must not be reused after completion
+> bitchat\Noise\NoiseProtocol.swift:73:/// - Transport messages have a nonce limit (2^64-1)
+  bitchat\Noise\NoiseProtocol.swift:74:///
+  bitchat\Noise\NoiseProtocol.swift:75:/// ## References
+  bitchat\Noise\NoiseProtocol.swift:125:
+  bitchat\Noise\NoiseProtocol.swift:126:/// Manages symmetric encryption state for Noise protocol sessions.
+> bitchat\Noise\NoiseProtocol.swift:127:/// Handles ChaCha20-Poly1305 AEAD encryption with automatic nonce management
+> bitchat\Noise\NoiseProtocol.swift:128:/// and replay protection using a sliding window algorithm.
+> bitchat\Noise\NoiseProtocol.swift:129:/// - Warning: Nonce reuse would be catastrophic for security
+  bitchat\Noise\NoiseProtocol.swift:130:final class NoiseCipherState {
+> bitchat\Noise\NoiseProtocol.swift:131:    // Constants for replay protection
+> bitchat\Noise\NoiseProtocol.swift:132:    private static let NONCE_SIZE_BYTES = 4
+> bitchat\Noise\NoiseProtocol.swift:133:    private static let REPLAY_WINDOW_SIZE = 1024
+> bitchat\Noise\NoiseProtocol.swift:134:    private static let REPLAY_WINDOW_BYTES = REPLAY_WINDOW_SIZE / 8 // 128 
+bytes
+> bitchat\Noise\NoiseProtocol.swift:135:    private static let HIGH_NONCE_WARNING_THRESHOLD: UInt64 = 1_000_000_000
+  bitchat\Noise\NoiseProtocol.swift:136:    
+  bitchat\Noise\NoiseProtocol.swift:137:    private var key: SymmetricKey?
+> bitchat\Noise\NoiseProtocol.swift:138:    private var nonce: UInt64 = 0
+> bitchat\Noise\NoiseProtocol.swift:139:    private var useExtractedNonce: Bool = false
+  bitchat\Noise\NoiseProtocol.swift:140:    
+> bitchat\Noise\NoiseProtocol.swift:141:    // Sliding window replay protection (only used when useExtractedNonce = 
+true)
+> bitchat\Noise\NoiseProtocol.swift:142:    private var highestReceivedNonce: UInt64 = 0
+> bitchat\Noise\NoiseProtocol.swift:143:    private var replayWindow: [UInt8] = Array(repeating: 0, count: 
+REPLAY_WINDOW_BYTES)
+  bitchat\Noise\NoiseProtocol.swift:144:    
+  bitchat\Noise\NoiseProtocol.swift:145:    init() {}
+  bitchat\Noise\NoiseProtocol.swift:146:    
+> bitchat\Noise\NoiseProtocol.swift:147:    init(key: SymmetricKey, useExtractedNonce: Bool = false) {
+  bitchat\Noise\NoiseProtocol.swift:148:        self.key = key
+> bitchat\Noise\NoiseProtocol.swift:149:        self.useExtractedNonce = useExtractedNonce
+  bitchat\Noise\NoiseProtocol.swift:150:    }
+  bitchat\Noise\NoiseProtocol.swift:151:    
+  bitchat\Noise\NoiseProtocol.swift:156:    func initializeKey(_ key: SymmetricKey) {
+  bitchat\Noise\NoiseProtocol.swift:157:        self.key = key
+> bitchat\Noise\NoiseProtocol.swift:158:        self.nonce = 0
+  bitchat\Noise\NoiseProtocol.swift:159:    }
+  bitchat\Noise\NoiseProtocol.swift:160:    
+  bitchat\Noise\NoiseProtocol.swift:163:    }
+  bitchat\Noise\NoiseProtocol.swift:164:    
+> bitchat\Noise\NoiseProtocol.swift:165:    // MARK: - Sliding Window Replay Protection
+  bitchat\Noise\NoiseProtocol.swift:166:    
+> bitchat\Noise\NoiseProtocol.swift:167:    /// Check if nonce is valid for replay protection
+> bitchat\Noise\NoiseProtocol.swift:168:    private func isValidNonce(_ receivedNonce: UInt64) -> Bool {
+> bitchat\Noise\NoiseProtocol.swift:169:        if receivedNonce + UInt64(Self.REPLAY_WINDOW_SIZE) <= 
+highestReceivedNonce {
+  bitchat\Noise\NoiseProtocol.swift:170:            return false  // Too old, outside window
+  bitchat\Noise\NoiseProtocol.swift:171:        }
+  bitchat\Noise\NoiseProtocol.swift:172:        
+> bitchat\Noise\NoiseProtocol.swift:173:        if receivedNonce > highestReceivedNonce {
+> bitchat\Noise\NoiseProtocol.swift:174:            return true  // Always accept newer nonces
+  bitchat\Noise\NoiseProtocol.swift:175:        }
+  bitchat\Noise\NoiseProtocol.swift:176:        
+> bitchat\Noise\NoiseProtocol.swift:177:        let offset = Int(highestReceivedNonce - receivedNonce)
+  bitchat\Noise\NoiseProtocol.swift:178:        let byteIndex = offset / 8
+  bitchat\Noise\NoiseProtocol.swift:179:        let bitIndex = offset % 8
+  bitchat\Noise\NoiseProtocol.swift:180:        
+> bitchat\Noise\NoiseProtocol.swift:181:        return (replayWindow[byteIndex] & (1 << bitIndex)) == 0  // Not yet 
+seen
+  bitchat\Noise\NoiseProtocol.swift:182:    }
+  bitchat\Noise\NoiseProtocol.swift:183:    
+> bitchat\Noise\NoiseProtocol.swift:184:    /// Mark nonce as seen in replay window
+> bitchat\Noise\NoiseProtocol.swift:185:    private func markNonceAsSeen(_ receivedNonce: UInt64) {
+> bitchat\Noise\NoiseProtocol.swift:186:        if receivedNonce > highestReceivedNonce {
+> bitchat\Noise\NoiseProtocol.swift:187:            let shift = Int(receivedNonce - highestReceivedNonce)
+  bitchat\Noise\NoiseProtocol.swift:188:            
+> bitchat\Noise\NoiseProtocol.swift:189:            if shift >= Self.REPLAY_WINDOW_SIZE {
+  bitchat\Noise\NoiseProtocol.swift:190:                // Clear entire window - shift is too large
+> bitchat\Noise\NoiseProtocol.swift:191:                replayWindow = Array(repeating: 0, count: 
+Self.REPLAY_WINDOW_BYTES)
+  bitchat\Noise\NoiseProtocol.swift:192:            } else {
+  bitchat\Noise\NoiseProtocol.swift:193:                // Shift window right by `shift` bits
+> bitchat\Noise\NoiseProtocol.swift:194:                for i in stride(from: Self.REPLAY_WINDOW_BYTES - 1, through: 
+0, by: -1) {
+  bitchat\Noise\NoiseProtocol.swift:195:                    let sourceByteIndex = i - shift / 8
+  bitchat\Noise\NoiseProtocol.swift:196:                    var newByte: UInt8 = 0
+  bitchat\Noise\NoiseProtocol.swift:197:                    
+  bitchat\Noise\NoiseProtocol.swift:198:                    if sourceByteIndex >= 0 {
+> bitchat\Noise\NoiseProtocol.swift:199:                        newByte = replayWindow[sourceByteIndex] >> (shift % 8)
+  bitchat\Noise\NoiseProtocol.swift:200:                        if sourceByteIndex > 0 && shift % 8 != 0 {
+> bitchat\Noise\NoiseProtocol.swift:201:                            newByte |= replayWindow[sourceByteIndex - 1] << (8 
+- shift % 8)
+  bitchat\Noise\NoiseProtocol.swift:202:                        }
+  bitchat\Noise\NoiseProtocol.swift:203:                    }
+  bitchat\Noise\NoiseProtocol.swift:204:                    
+> bitchat\Noise\NoiseProtocol.swift:205:                    replayWindow[i] = newByte
+  bitchat\Noise\NoiseProtocol.swift:206:                }
+  bitchat\Noise\NoiseProtocol.swift:207:            }
+  bitchat\Noise\NoiseProtocol.swift:208:            
+> bitchat\Noise\NoiseProtocol.swift:209:            highestReceivedNonce = receivedNonce
+> bitchat\Noise\NoiseProtocol.swift:210:            replayWindow[0] |= 1  // Mark most recent bit as seen
+  bitchat\Noise\NoiseProtocol.swift:211:        } else {
+> bitchat\Noise\NoiseProtocol.swift:212:            let offset = Int(highestReceivedNonce - receivedNonce)
+  bitchat\Noise\NoiseProtocol.swift:213:            let byteIndex = offset / 8
+  bitchat\Noise\NoiseProtocol.swift:214:            let bitIndex = offset % 8
+> bitchat\Noise\NoiseProtocol.swift:215:            replayWindow[byteIndex] |= (1 << bitIndex)
+  bitchat\Noise\NoiseProtocol.swift:216:        }
+  bitchat\Noise\NoiseProtocol.swift:217:    }
+  bitchat\Noise\NoiseProtocol.swift:218:    
+> bitchat\Noise\NoiseProtocol.swift:219:    /// Extract nonce from combined payload <nonce><ciphertext>
+> bitchat\Noise\NoiseProtocol.swift:220:    /// Returns tuple of (nonce, ciphertext) or nil if invalid
+> bitchat\Noise\NoiseProtocol.swift:221:    private func extractNonceFromCiphertextPayload(_ combinedPayload: Data) 
+throws -> (nonce: UInt64, ciphertext: Data)? {
+> bitchat\Noise\NoiseProtocol.swift:222:        guard combinedPayload.count >= Self.NONCE_SIZE_BYTES else {
+  bitchat\Noise\NoiseProtocol.swift:223:            return nil
+  bitchat\Noise\NoiseProtocol.swift:224:        }
+  bitchat\Noise\NoiseProtocol.swift:225:        
+> bitchat\Noise\NoiseProtocol.swift:226:        // Extract 4-byte nonce (big-endian)
+> bitchat\Noise\NoiseProtocol.swift:227:        let nonceData = combinedPayload.prefix(Self.NONCE_SIZE_BYTES)
+> bitchat\Noise\NoiseProtocol.swift:228:        let extractedNonce = nonceData.withUnsafeBytes { (bytes: 
+UnsafeRawBufferPointer) -> UInt64 in
+  bitchat\Noise\NoiseProtocol.swift:229:            let byteArray = bytes.bindMemory(to: UInt8.self)
+  bitchat\Noise\NoiseProtocol.swift:230:            var result: UInt64 = 0
+> bitchat\Noise\NoiseProtocol.swift:231:            for i in 0..<Self.NONCE_SIZE_BYTES {
+  bitchat\Noise\NoiseProtocol.swift:232:                result = (result << 8) | UInt64(byteArray[i])
+  bitchat\Noise\NoiseProtocol.swift:233:            }
+  bitchat\Noise\NoiseProtocol.swift:236:        
+  bitchat\Noise\NoiseProtocol.swift:237:        // Extract ciphertext (remaining bytes)
+> bitchat\Noise\NoiseProtocol.swift:238:        let ciphertext = combinedPayload.dropFirst(Self.NONCE_SIZE_BYTES)
+  bitchat\Noise\NoiseProtocol.swift:239:        
+> bitchat\Noise\NoiseProtocol.swift:240:        return (nonce: extractedNonce, ciphertext: Data(ciphertext))
+  bitchat\Noise\NoiseProtocol.swift:241:    }
+  bitchat\Noise\NoiseProtocol.swift:242:    
+> bitchat\Noise\NoiseProtocol.swift:243:    /// Convert nonce to 4-byte array (big-endian)
+> bitchat\Noise\NoiseProtocol.swift:244:    private func nonceToBytes(_ nonce: UInt64) -> Data {
+> bitchat\Noise\NoiseProtocol.swift:245:        var bytes = Data(count: Self.NONCE_SIZE_BYTES)
+> bitchat\Noise\NoiseProtocol.swift:246:        withUnsafeBytes(of: nonce.bigEndian) { ptr in
+  bitchat\Noise\NoiseProtocol.swift:247:            // Copy only the last 4 bytes from the 8-byte UInt64
+  bitchat\Noise\NoiseProtocol.swift:248:            let sourceBytes = ptr.bindMemory(to: UInt8.self)
+> bitchat\Noise\NoiseProtocol.swift:249:            bytes.replaceSubrange(0..<Self.NONCE_SIZE_BYTES, with: 
+sourceBytes.suffix(Self.NONCE_SIZE_BYTES))
+  bitchat\Noise\NoiseProtocol.swift:250:        }
+  bitchat\Noise\NoiseProtocol.swift:251:        return bytes
+  bitchat\Noise\NoiseProtocol.swift:257:        }
+  bitchat\Noise\NoiseProtocol.swift:258:        
+> bitchat\Noise\NoiseProtocol.swift:259:        // Debug logging for nonce tracking
+> bitchat\Noise\NoiseProtocol.swift:260:        let currentNonce = nonce
+  bitchat\Noise\NoiseProtocol.swift:261:        
+> bitchat\Noise\NoiseProtocol.swift:262:        // Check if nonce exceeds 4-byte limit (UInt32 max value)
+> bitchat\Noise\NoiseProtocol.swift:263:        guard nonce <= UInt64(UInt32.max) - 1 else {
+> bitchat\Noise\NoiseProtocol.swift:264:            throw NoiseError.nonceExceeded
+  bitchat\Noise\NoiseProtocol.swift:265:        }
+  bitchat\Noise\NoiseProtocol.swift:266:        
+> bitchat\Noise\NoiseProtocol.swift:267:        // Create nonce from counter
+> bitchat\Noise\NoiseProtocol.swift:268:        var nonceData = Data(count: 12)
+> bitchat\Noise\NoiseProtocol.swift:269:        withUnsafeBytes(of: currentNonce.littleEndian) { bytes in
+> bitchat\Noise\NoiseProtocol.swift:270:            nonceData.replaceSubrange(4..<12, with: bytes)
+  bitchat\Noise\NoiseProtocol.swift:271:        }
+  bitchat\Noise\NoiseProtocol.swift:272:        
+> bitchat\Noise\NoiseProtocol.swift:273:        let sealedBox = try ChaChaPoly.seal(plaintext, using: key, nonce: 
+ChaChaPoly.Nonce(data: nonceData), authenticating: associatedData)
+> bitchat\Noise\NoiseProtocol.swift:274:        // increment local nonce
+> bitchat\Noise\NoiseProtocol.swift:275:        nonce += 1
+  bitchat\Noise\NoiseProtocol.swift:276:        
+> bitchat\Noise\NoiseProtocol.swift:277:        // Create combined payload: <nonce><ciphertext>
+  bitchat\Noise\NoiseProtocol.swift:278:        let combinedPayload: Data
+> bitchat\Noise\NoiseProtocol.swift:279:        if (useExtractedNonce) {
+> bitchat\Noise\NoiseProtocol.swift:280:            let nonceBytes = nonceToBytes(currentNonce)
+> bitchat\Noise\NoiseProtocol.swift:281:            combinedPayload = nonceBytes + sealedBox.ciphertext + sealedBox.tag
+  bitchat\Noise\NoiseProtocol.swift:282:        } else {
+  bitchat\Noise\NoiseProtocol.swift:283:            combinedPayload = sealedBox.ciphertext + sealedBox.tag
+  bitchat\Noise\NoiseProtocol.swift:284:        }
+  bitchat\Noise\NoiseProtocol.swift:285:        
+> bitchat\Noise\NoiseProtocol.swift:286:        // Log high nonce values that might indicate issues
+> bitchat\Noise\NoiseProtocol.swift:287:        if currentNonce > Self.HIGH_NONCE_WARNING_THRESHOLD {
+> bitchat\Noise\NoiseProtocol.swift:288:            SecureLogger.warning("High nonce value detected: \(currentNonce) - 
+consider rekeying", category: .encryption)
+  bitchat\Noise\NoiseProtocol.swift:289:        }
+  bitchat\Noise\NoiseProtocol.swift:290:        
+  bitchat\Noise\NoiseProtocol.swift:303:        let encryptedData: Data
+  bitchat\Noise\NoiseProtocol.swift:304:        let tag: Data
+> bitchat\Noise\NoiseProtocol.swift:305:        let decryptionNonce: UInt64
+  bitchat\Noise\NoiseProtocol.swift:306:        
+> bitchat\Noise\NoiseProtocol.swift:307:        if useExtractedNonce {
+> bitchat\Noise\NoiseProtocol.swift:308:            // Extract nonce and ciphertext from combined payload
+> bitchat\Noise\NoiseProtocol.swift:309:            guard let (extractedNonce, actualCiphertext) = try 
+extractNonceFromCiphertextPayload(ciphertext) else {
+> bitchat\Noise\NoiseProtocol.swift:310:                SecureLogger.debug("Decrypt failed: Could not extract nonce 
+from payload")
+  bitchat\Noise\NoiseProtocol.swift:311:                throw NoiseError.invalidCiphertext
+  bitchat\Noise\NoiseProtocol.swift:312:            }
+  bitchat\Noise\NoiseProtocol.swift:313:            
+> bitchat\Noise\NoiseProtocol.swift:314:            // Validate nonce with sliding window replay protection
+> bitchat\Noise\NoiseProtocol.swift:315:            guard isValidNonce(extractedNonce) else {
+> bitchat\Noise\NoiseProtocol.swift:316:                SecureLogger.debug("Replay attack detected: nonce 
+\(extractedNonce) rejected")
+> bitchat\Noise\NoiseProtocol.swift:317:                throw NoiseError.replayDetected
+  bitchat\Noise\NoiseProtocol.swift:318:            }
+  bitchat\Noise\NoiseProtocol.swift:319:            
+  bitchat\Noise\NoiseProtocol.swift:321:            encryptedData = actualCiphertext.prefix(actualCiphertext.count - 
+16)
+  bitchat\Noise\NoiseProtocol.swift:322:            tag = actualCiphertext.suffix(16)
+> bitchat\Noise\NoiseProtocol.swift:323:            decryptionNonce = extractedNonce
+  bitchat\Noise\NoiseProtocol.swift:324:        } else {
+  bitchat\Noise\NoiseProtocol.swift:325:            // Split ciphertext and tag
+  bitchat\Noise\NoiseProtocol.swift:326:            encryptedData = ciphertext.prefix(ciphertext.count - 16)
+  bitchat\Noise\NoiseProtocol.swift:327:            tag = ciphertext.suffix(16)
+> bitchat\Noise\NoiseProtocol.swift:328:            decryptionNonce = nonce
+  bitchat\Noise\NoiseProtocol.swift:329:        }
+  bitchat\Noise\NoiseProtocol.swift:330:        
+> bitchat\Noise\NoiseProtocol.swift:331:        // Create nonce from counter
+> bitchat\Noise\NoiseProtocol.swift:332:        var nonceData = Data(count: 12)
+> bitchat\Noise\NoiseProtocol.swift:333:        withUnsafeBytes(of: decryptionNonce.littleEndian) { bytes in
+> bitchat\Noise\NoiseProtocol.swift:334:            nonceData.replaceSubrange(4..<12, with: bytes)
+  bitchat\Noise\NoiseProtocol.swift:335:        }
+  bitchat\Noise\NoiseProtocol.swift:336:        
+  bitchat\Noise\NoiseProtocol.swift:337:        let sealedBox = try ChaChaPoly.SealedBox(
+> bitchat\Noise\NoiseProtocol.swift:338:            nonce: ChaChaPoly.Nonce(data: nonceData),
+  bitchat\Noise\NoiseProtocol.swift:339:            ciphertext: encryptedData,
+  bitchat\Noise\NoiseProtocol.swift:340:            tag: tag
+  bitchat\Noise\NoiseProtocol.swift:341:        )
+  bitchat\Noise\NoiseProtocol.swift:342:        
+> bitchat\Noise\NoiseProtocol.swift:343:        // Log high nonce values that might indicate issues
+> bitchat\Noise\NoiseProtocol.swift:344:        if decryptionNonce > Self.HIGH_NONCE_WARNING_THRESHOLD {
+> bitchat\Noise\NoiseProtocol.swift:345:            SecureLogger.warning("High nonce value detected: 
+\(decryptionNonce) - consider rekeying", category: .encryption)
+  bitchat\Noise\NoiseProtocol.swift:346:        }
+  bitchat\Noise\NoiseProtocol.swift:347:        
+  bitchat\Noise\NoiseProtocol.swift:349:            let plaintext = try ChaChaPoly.open(sealedBox, using: key, 
+authenticating: associatedData)
+  bitchat\Noise\NoiseProtocol.swift:350:            
+> bitchat\Noise\NoiseProtocol.swift:351:            if useExtractedNonce {
+> bitchat\Noise\NoiseProtocol.swift:352:                // Mark nonce as seen after successful decryption
+> bitchat\Noise\NoiseProtocol.swift:353:                markNonceAsSeen(decryptionNonce)
+  bitchat\Noise\NoiseProtocol.swift:354:            }
+> bitchat\Noise\NoiseProtocol.swift:355:            nonce += 1
+  bitchat\Noise\NoiseProtocol.swift:356:            return plaintext
+  bitchat\Noise\NoiseProtocol.swift:357:        } catch {
+> bitchat\Noise\NoiseProtocol.swift:358:            SecureLogger.debug("Decrypt failed: \(error) for nonce 
+\(decryptionNonce)")
+> bitchat\Noise\NoiseProtocol.swift:359:            // Log authentication failures with nonce info
+> bitchat\Noise\NoiseProtocol.swift:360:            SecureLogger.error("Decryption failed at nonce 
+\(decryptionNonce)", category: .encryption)
+  bitchat\Noise\NoiseProtocol.swift:361:            throw error
+  bitchat\Noise\NoiseProtocol.swift:362:        }
+  bitchat\Noise\NoiseProtocol.swift:368:        key = nil
+  bitchat\Noise\NoiseProtocol.swift:369:        
+> bitchat\Noise\NoiseProtocol.swift:370:        // Reset nonce
+> bitchat\Noise\NoiseProtocol.swift:371:        nonce = 0
+> bitchat\Noise\NoiseProtocol.swift:372:        highestReceivedNonce = 0
+  bitchat\Noise\NoiseProtocol.swift:373:        
+> bitchat\Noise\NoiseProtocol.swift:374:        // Clear replay window
+> bitchat\Noise\NoiseProtocol.swift:375:        for i in 0..<replayWindow.count {
+> bitchat\Noise\NoiseProtocol.swift:376:            replayWindow[i] = 0
+  bitchat\Noise\NoiseProtocol.swift:377:        }
+  bitchat\Noise\NoiseProtocol.swift:378:    }
+  bitchat\Noise\NoiseProtocol.swift:452:    }
+  bitchat\Noise\NoiseProtocol.swift:453:    
+> bitchat\Noise\NoiseProtocol.swift:454:    func split(useExtractedNonce: Bool) -> (NoiseCipherState, 
+NoiseCipherState) {
+  bitchat\Noise\NoiseProtocol.swift:455:        let output = hkdf(chainingKey: chainingKey, inputKeyMaterial: Data(), 
+numOutputs: 2)
+  bitchat\Noise\NoiseProtocol.swift:456:        let tempKey1 = SymmetricKey(data: output[0])
+  bitchat\Noise\NoiseProtocol.swift:457:        let tempKey2 = SymmetricKey(data: output[1])
+  bitchat\Noise\NoiseProtocol.swift:458:        
+> bitchat\Noise\NoiseProtocol.swift:459:        let c1 = NoiseCipherState(key: tempKey1, useExtractedNonce: 
+useExtractedNonce)
+> bitchat\Noise\NoiseProtocol.swift:460:        let c2 = NoiseCipherState(key: tempKey2, useExtractedNonce: 
+useExtractedNonce)
+  bitchat\Noise\NoiseProtocol.swift:461:        
+  bitchat\Noise\NoiseProtocol.swift:462:        return (c1, c2)
+  bitchat\Noise\NoiseProtocol.swift:808:    }
+  bitchat\Noise\NoiseProtocol.swift:809:    
+> bitchat\Noise\NoiseProtocol.swift:810:    func getTransportCiphers(useExtractedNonce: Bool) throws -> (send: 
+NoiseCipherState, receive: NoiseCipherState) {
+  bitchat\Noise\NoiseProtocol.swift:811:        guard isHandshakeComplete() else {
+  bitchat\Noise\NoiseProtocol.swift:812:            throw NoiseError.handshakeNotComplete
+  bitchat\Noise\NoiseProtocol.swift:813:        }
+  bitchat\Noise\NoiseProtocol.swift:814:        
+> bitchat\Noise\NoiseProtocol.swift:815:        let (c1, c2) = symmetricState.split(useExtractedNonce: 
+useExtractedNonce)
+  bitchat\Noise\NoiseProtocol.swift:816:        
+  bitchat\Noise\NoiseProtocol.swift:817:        // Initiator uses c1 for sending, c2 for receiving
+  bitchat\Noise\NoiseProtocol.swift:874:    case authenticationFailure
+  bitchat\Noise\NoiseProtocol.swift:875:    case invalidPublicKey
+> bitchat\Noise\NoiseProtocol.swift:876:    case replayDetected
+> bitchat\Noise\NoiseProtocol.swift:877:    case nonceExceeded
+  bitchat\Noise\NoiseProtocol.swift:878:}
+  bitchat\Noise\NoiseProtocol.swift:879:
+  bitchat\Noise\NoiseSecurityConstants.swift:19:    static let sessionTimeout: TimeInterval = 86400 // 24 hours
+  bitchat\Noise\NoiseSecurityConstants.swift:20:    
+> bitchat\Noise\NoiseSecurityConstants.swift:21:    // Maximum number of messages before rekey (2^64 - 1 is the nonce 
+limit)
+  bitchat\Noise\NoiseSecurityConstants.swift:22:    static let maxMessagesPerSession: UInt64 = 1_000_000_000 // 1 
+billion messages
+  bitchat\Noise\NoiseSecurityConstants.swift:23:    
+  bitchat\Noise\NoiseSession.swift:104:            if handshake.isHandshakeComplete() {
+  bitchat\Noise\NoiseSession.swift:105:                // Get transport ciphers
+> bitchat\Noise\NoiseSession.swift:106:                let (send, receive) = try 
+handshake.getTransportCiphers(useExtractedNonce: true)
+  bitchat\Noise\NoiseSession.swift:107:                sendCipher = send
+  bitchat\Noise\NoiseSession.swift:108:                receiveCipher = receive
+  bitchat\Noise\NoiseSession.swift:130:                if handshake.isHandshakeComplete() {
+  bitchat\Noise\NoiseSession.swift:131:                    // Get transport ciphers
+> bitchat\Noise\NoiseSession.swift:132:                    let (send, receive) = try 
+handshake.getTransportCiphers(useExtractedNonce: true)
+  bitchat\Noise\NoiseSession.swift:133:                    sendCipher = send
+  bitchat\Noise\NoiseSession.swift:134:                    receiveCipher = receive
+
+
