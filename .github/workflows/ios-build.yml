@@ -25,6 +25,7 @@ jobs:
 
       - name: Build for simulator (unsigned)
         run: |
+          set -o pipefail
           xcodebuild \
             -project GapMesh.xcodeproj \
             -scheme "Gap Mesh (iOS)" \
@@ -34,7 +35,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            set -o pipefail; build 2>&1 | tee build.log
+            build 2>&1 | tee build.log
 
       - name: Upload build log
         if: always()
