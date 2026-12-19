@@ -28,9 +28,9 @@ jobs:
           set -o pipefail
           xcodebuild \
             -project GapMesh.xcodeproj \
-            -scheme "Gap Mesh (iOS)" \
+            -target gap_iOS \
             -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
+            
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
